@@ -137,7 +137,7 @@ const EXHIBITIONS_DATA = [
     "folder": "images/bilokur",
     "tileImage": "bilokurtitle.webp",
     "pageUrl": "bilokur.html",
-    "glowColor": "rgba(244, 208, 87, 0.55)",
+    "glowColor": "rgba(253, 123, 18, 0.55)",
     "sections": [
       {
         "id": "exp-1795855946610",
