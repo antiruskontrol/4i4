@@ -70,7 +70,7 @@ foreach ($artist in $exhibitions) {
 
     if ($artist.tileImage) {
         $tilePath = Encode-UrlPath "$($artist.folder)/$($artist.tileImage)"
-        $rawTile = "$($artist.artist) $dash $($artist.category)"
+        $rawTile = "$($artist.artist) $dash цифрова галерея ($($artist.category))"
         $tileTitle = [System.Security.SecurityElement]::Escape($rawTile)
         [void]$xml.AppendLine('    <image:image>')
         [void]$xml.AppendLine("      <image:loc>$baseUrl/$tilePath</image:loc>")
