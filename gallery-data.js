@@ -97,9 +97,9 @@ const EXHIBITIONS_DATA = [
     "sections": [
       {
         "id": "exp-1795882564449",
-        "badge": "POV №2",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "",
         "folder": "images/bohomazov/pov2",
         "coverImage": "images/bohomazov/pov2/1.webp",
         "artworksCount": 23,
