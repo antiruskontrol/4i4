@@ -141,9 +141,9 @@ const EXHIBITIONS_DATA = [
     "sections": [
       {
         "id": "exp-1795855946610",
-        "badge": "POV",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "",
         "folder": "images/bilokur/pov1",
         "coverImage": "images/bilokur/pov1/1.webp",
         "artworksCount": 43,
