@@ -71,8 +71,8 @@
             <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn">Титульна плитка</button>
           </div>
           <div class="adm-row" style="margin-bottom:0;">
-            <input type="text" id="adm-new-artist-name" class="adm-in" placeholder="Ім'я нового художника (напр. Тарас Шевченко)">
-            <input type="text" id="adm-new-artist-id" class="adm-in" placeholder="ID латиницею (напр. shevchenko)">
+            <input type="text" autocomplete="off" id="adm-new-artist-name" class="adm-in" placeholder="Ім'я нового художника (напр. Тарас Шевченко)">
+            <input type="text" autocomplete="off" id="adm-new-artist-id" class="adm-in" placeholder="ID латиницею (напр. shevchenko)">
             <button class="adm-btn" id="adm-add-artist">+ Додати</button>
           </div>
         </div>
@@ -85,8 +85,8 @@
             <button class="adm-btn adm-btn-del" id="adm-del-exp">Видалити</button>
           </div>
           <div class="adm-row" style="margin-bottom:0;">
-            <input type="text" id="adm-new-exp-title" class="adm-in" placeholder="Назва (напр. POV №2: Новий погляд)">
-            <input type="text" id="adm-new-exp-folder" class="adm-in" placeholder="Папка (напр. pov2)">
+            <input type="text" autocomplete="off" id="adm-new-exp-title" class="adm-in" placeholder="Назва (напр. POV №2: Новий погляд)">
+            <input type="text" autocomplete="off" id="adm-new-exp-folder" class="adm-in" placeholder="Папка (напр. pov2)">
             <button class="adm-btn" id="adm-add-exp">+ Додати</button>
           </div>
         </div>
@@ -345,7 +345,7 @@
   document.getElementById('adm-add-exp').onclick = () => {
     const title = document.getElementById('adm-new-exp-title').value.trim();
     let rawFolder = document.getElementById('adm-new-exp-folder').value.trim().replace(/^\/+|\/+$/g, '');
-    if (!title) { statusEl.textContent = 'Вкажіть назву нової експозиції!'; return; } if (!rawFolder) { const n = (getData().find(a => a.id === artistSel.value)?.sections || []).filter(s => s.id !== 'originals').length + 1; rawFolder = 'pov' + n; }
+    if (!title) { statusEl.style.color = '#f87171'; statusEl.textContent = 'Введіть назву нової експозиції у поле зліва!'; document.getElementById('adm-new-exp-title').focus(); return; } if (!rawFolder) { const n = (getData().find(a => a.id === artistSel.value)?.sections || []).filter(s => s.id !== 'originals').length + 1; rawFolder = 'pov' + n; }
     const data = getData();
     const artist = data.find(a => a.id === artistSel.value);
     if (!artist) return;
