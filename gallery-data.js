@@ -93,7 +93,7 @@ const EXHIBITIONS_DATA = [
     "folder": "images/bohomazov",
     "tileImage": "bohomazovtitle.webp",
     "pageUrl": "bohomazov.html",
-    "glowColor": "rgba(212, 175, 55, 0.55)",
+    "glowColor": "rgba(92, 255, 206, 0.55)",
     "sections": [
       {
         "id": "exp-1795882564449",
