@@ -1,4 +1,4 @@
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+﻿[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
 
 $baseUrl = "https://antiruskontrol.github.io/4i4"
@@ -70,7 +70,8 @@ foreach ($artist in $exhibitions) {
 
     if ($artist.tileImage) {
         $tilePath = Encode-UrlPath "$($artist.folder)/$($artist.tileImage)"
-        $rawTile = "$($artist.artist) $dash цифрова галерея ($($artist.category))"
+        $galleryLabel = ([string]::new([char[]]@(1094,1080,1092,1088,1086,1074,1072,32,1075,1072,1083,1077,1088,1077,1103)))
+        $rawTile = "$($artist.artist) $dash $galleryLabel ($($artist.category))"
         $tileTitle = [System.Security.SecurityElement]::Escape($rawTile)
         [void]$xml.AppendLine('    <image:image>')
         [void]$xml.AppendLine("      <image:loc>$baseUrl/$tilePath</image:loc>")
