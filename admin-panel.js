@@ -555,7 +555,7 @@
 
     clean.forEach(a => {
       if (tplHtml && a.pageUrl && a.pageUrl !== '#' && !['prymachenko.html', 'narbut.html', 'marchuk.html'].includes(a.pageUrl)) {
-        const b64Page = btoa(unescape(encodeURIComponent(tplHtml)));
+        const customHtml = tplHtml.replace(/Марія Примаченко/g, a.artist); const b64Page = btoa(unescape(encodeURIComponent(customHtml)));
         filesToUpload.push({ path: a.pageUrl, contentBase64: b64Page });
       }
       if (a.customTileData && a.customTileData.startsWith('data:image/webp')) {
