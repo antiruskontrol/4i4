@@ -27,6 +27,10 @@
     .adm-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .adm-thumb input[type="checkbox"] { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; accent-color: #d4af37; cursor: pointer; }
     .adm-thumb span { position: absolute; bottom: 4px; right: 6px; background: rgba(0,0,0,0.75); color: #d4af37; font-size: 0.72rem; padding: 1px 5px; border-radius: 4px; }
+    .adm-tile-box { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,55,0.25); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+    .adm-tile-preview { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.5); background: #06070a; flex-shrink: 0; }
+    .adm-tile-info { flex: 1; min-width: 0; font-size: 0.82rem; color: #cbd5e1; }
+    .adm-tile-info strong { display: block; color: #f4f1ea; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .adm-st { font-size: 0.85rem; color: #38bdf8; text-align: center; margin-top: 8px; min-height: 1.2em; }
   `;
 
@@ -39,7 +43,7 @@
   modal.innerHTML = `
     <div class="adm-box">
       <button class="adm-close" id="adm-x">&times;</button>
-      <h3>Адмін-студія виставок <span style="font-size:0.75rem;color:#4ade80;border:1px solid rgba(74,222,128,0.45);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;">v7</span></h3>
+      <h3>Адмін-студія виставок <span style="font-size:0.75rem;color:#4ade80;border:1px solid rgba(74,222,128,0.45);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;">v7.1</span></h3>
 
       <div id="adm-auth">
         <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:12px;">Вхід через сервер Render:</p>
@@ -56,6 +60,15 @@
           <div class="adm-row">
             <select id="adm-artist-sel" class="adm-in"></select>
             <button class="adm-btn adm-btn-del" id="adm-del-artist">Видалити</button>
+          </div>
+                    <div class="adm-tile-box">
+            <img id="adm-tile-img" class="adm-tile-preview" src="" alt="Титульна плитка" onerror="this.style.opacity='0.25'">
+            <div class="adm-tile-info">
+              <strong id="adm-tile-name">Титульна плитка</strong>
+              <span id="adm-tile-hint" style="color:#94a3b8;font-size:0.76rem;">Будь-який формат -> автоматично у WebP</span>
+            </div>
+            <input type="file" id="adm-tile-input" accept="image/*" style="display:none;">
+            <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn">Титульна плитка</button>
           </div>
           <div class="adm-row" style="margin-bottom:0;">
             <input type="text" id="adm-new-artist-name" class="adm-in" placeholder="Ім'я нового художника (напр. Тарас Шевченко)">
@@ -129,6 +142,41 @@
   const expSel = document.getElementById('adm-exp-sel');
   const thumbsGrid = document.getElementById('adm-thumbs-grid');
 
+  function refreshTilePreview(artist) {
+    const imgEl = document.getElementById('adm-tile-img');
+    const nameEl = document.getElementById('adm-tile-name');
+    const hintEl = document.getElementById('adm-tile-hint');
+    if (!artist || !imgEl) return;
+    const tileFile = artist.tileImage || (artist.id + 'title.webp');
+    imgEl.style.opacity = '1';
+    imgEl.src = artist.customTileData || ('./' + artist.folder + '/' + tileFile + '?v=' + Date.now());
+    nameEl.textContent = artist.folder + '/' + tileFile;
+    hintEl.textContent = artist.customTileData
+      ? 'OK: Нову титульну плитку підготовлено (.webp) — натисніть «Опублікувати»'
+      : 'Поточна обкладинка на сторінці виставок';
+    hintEl.style.color = artist.customTileData ? '#4ade80' : '#94a3b8';
+  }
+
+  const tileBtn = document.getElementById('adm-tile-btn');
+  const tileInput = document.getElementById('adm-tile-input');
+  if (tileBtn && tileInput) {
+    tileBtn.onclick = () => { tileInput.value = ''; tileInput.click(); };
+    tileInput.onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      if (!artist) { statusEl.textContent = 'Спочатку оберіть або створіть художника!'; return; }
+      statusEl.textContent = 'Конвертація титульної плитки у WebP...';
+      const [webpData] = await filesToWebp([file]);
+      if (!webpData) { statusEl.textContent = 'Не вдалося обробити зображення.'; return; }
+      artist.tileImage = artist.id + 'title.webp';
+      artist.customTileData = webpData;
+      saveData(data);
+      refreshTilePreview(artist);
+      statusEl.textContent = 'Титульну плитку ' + artist.tileImage + ' підготовлено! Натисніть «Опублікувати на сайт».';
+    };
+  }
   function refreshUI(keepArtistId, keepExpId) {
     const data = getData();
     artistSel.innerHTML = data.map(a => `<option value="${a.id}">${a.artist}</option>`).join('');
@@ -137,6 +185,7 @@
     else if (data.some(a => a.id === pageId)) artistSel.value = pageId;
 
     const artist = data.find(a => a.id === artistSel.value);
+    refreshTilePreview(artist);
     const secs = artist && artist.sections ? artist.sections : [];
     expSel.innerHTML = secs.length
       ? secs.map(s => `<option value="${s.id}">${s.title} (${s.artworksCount || 0})</option>`).join('')
@@ -504,6 +553,12 @@
       if (tplHtml && a.pageUrl && a.pageUrl !== '#' && !['prymachenko.html', 'narbut.html', 'marchuk.html'].includes(a.pageUrl)) {
         const b64Page = btoa(unescape(encodeURIComponent(tplHtml)));
         filesToUpload.push({ path: a.pageUrl, contentBase64: b64Page });
+      }
+      if (a.customTileData && a.customTileData.startsWith('data:image/webp')) {
+        const b64Tile = a.customTileData.split(',').pop();
+        const tileFileName = a.tileImage || (a.id + 'title.webp');
+        filesToUpload.push({ path: a.folder + '/' + tileFileName, contentBase64: b64Tile });
+        delete a.customTileData;
       }
       (a.sections || []).forEach(s => {
         if (s.customImages) {
