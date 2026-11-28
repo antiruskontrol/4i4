@@ -555,7 +555,14 @@
 
     clean.forEach(a => {
       if (tplHtml && a.pageUrl && a.pageUrl !== '#' && !['prymachenko.html', 'narbut.html', 'marchuk.html'].includes(a.pageUrl)) {
-        const customHtml = tplHtml.replace(/Марія Примаченко/g, a.artist); const b64Page = btoa(unescape(encodeURIComponent(customHtml)));
+        const customHtml = tplHtml
+          .replace(/Марія Примаченко/g, a.artist)
+          .replace(/\{\{ARTIST_NAME\}\}/g, a.artist)
+          .replace(/\{\{ARTIST_CAT\}\}/g, a.category || 'Цифрова галерея')
+          .replace(/\{\{ARTIST_SUB\}\}/g, a.subtitle || ('Персональна цифрова галерея: ' + a.artist))
+          .replace(/\{\{PAGE_URL\}\}/g, a.pageUrl)
+          .replace(/\{\{TILE_PATH\}\}/g, a.folder + '/' + (a.tileImage || (a.id + 'title.webp')));
+        const b64Page = btoa(unescape(encodeURIComponent(customHtml)));
         filesToUpload.push({ path: a.pageUrl, contentBase64: b64Page });
       }
       if (a.customTileData && a.customTileData.startsWith('data:image/webp')) {

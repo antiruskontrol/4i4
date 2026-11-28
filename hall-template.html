@@ -4,7 +4,7 @@
   <script src="page-transition.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Марія Примаченко — Виставкова зала | Чагарники і Чорнобривці</title>
+  <title>{{ARTIST_NAME}} — цифрова галерея та віртуальна виставка | Студія «Чагарники і Чорнобривці» (4і4)</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     :root { --bg: #000000; --gold: #d4af37; --cyan: #38bdf8; --txt: #f4f1ea; --mut: #94a3b8; }
@@ -94,6 +94,37 @@
     
     .status-msg { font-size: 0.88rem; margin-top: 12px; color: var(--cyan); text-align: center; }
   </style>
+
+  <!-- SEO-GALLERY-START -->
+  <meta name="description" content="{{ARTIST_NAME}} ({{ARTIST_CAT}}) — цифрова галерея українського мистецтва. {{ARTIST_SUB}} Інтерактивні віртуальні зали студії «Чагарники і Чорнобривці» (4і4).">
+  <meta name="keywords" content="{{ARTIST_NAME}}, цифрова галерея, цифрові галереї, віртуальна виставка, українське мистецтво, Чагарники і Чорнобривці">
+  <link rel="canonical" href="https://github.io/{{PAGE_URL}}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ARTIST_NAME}} — цифрова галерея та віртуальна виставка | Студія «4і4»">
+  <meta property="og:description" content="{{ARTIST_NAME}} ({{ARTIST_CAT}}) — цифрова галерея українського мистецтва студії «Чагарники і Чорнобривці».">
+  <meta property="og:url" content="https://github.io/{{PAGE_URL}}">
+  <meta property="og:image" content="https://github.io/{{TILE_PATH}}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ExhibitionEvent",
+    "name": "{{ARTIST_NAME}} — цифрова галерея ({{ARTIST_CAT}})",
+    "description": "{{ARTIST_SUB}}",
+    "url": "https://github.io/{{PAGE_URL}}",
+    "image": "https://github.io/{{TILE_PATH}}",
+    "inLanguage": "uk",
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "https://github.io/{{PAGE_URL}}"
+    },
+    "organizer": {
+      "@type": "ArtGallery",
+      "name": "Цифрова галерея «Чагарники і Чорнобривці» (4і4)",
+      "url": "https://github.io/exhibitions.html"
+    }
+  }
+  </script>
+  <!-- SEO-GALLERY-END -->
 </head>
 <body data-exhibition="prymachenko">
   <div class="bg-wreath"></div>
