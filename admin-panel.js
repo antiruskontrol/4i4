@@ -55,8 +55,17 @@
 
       <div id="adm-workspace" style="display:none;">
         <!-- Рівень 1: Художники (Сторінки виставки) -->
+                <div class="adm-sec">
+          <label class="adm-lbl">1. Створити нову залу художника:</label>
+          <div class="adm-row" style="margin-bottom:0;">
+            <input type="text" autocomplete="new-password" name="new_artist_title" id="adm-new-artist-name" class="adm-in" placeholder="Ім'я нового художника (напр. Тарас Шевченко)">
+            <input type="text" autocomplete="new-password" name="new_artist_slug" id="adm-new-artist-id" class="adm-in" placeholder="ID латиницею (напр. shevchenko)">
+            <button class="adm-btn" id="adm-add-artist">+ Додати</button>
+          </div>
+        </div>
+
         <div class="adm-sec">
-          <label class="adm-lbl">1. Сторінка художника (Зала):</label>
+          <label class="adm-lbl">2. Обрана зала та титульна плитка:</label>
           <div class="adm-row">
             <select id="adm-artist-sel" class="adm-in"></select>
             <button class="adm-btn adm-btn-del" id="adm-del-artist">Видалити</button>
@@ -70,16 +79,11 @@
             <input type="file" id="adm-tile-input" accept="image/*" style="display:none;">
             <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn">Титульна плитка</button>
           </div>
-          <div class="adm-row" style="margin-bottom:0;">
-            <input type="text" autocomplete="off" id="adm-new-artist-name" class="adm-in" placeholder="Ім'я нового художника (напр. Тарас Шевченко)">
-            <input type="text" autocomplete="off" id="adm-new-artist-id" class="adm-in" placeholder="ID латиницею (напр. shevchenko)">
-            <button class="adm-btn" id="adm-add-artist">+ Додати</button>
-          </div>
         </div>
 
         <!-- Рівень 2: Експозиції обраного художника -->
         <div class="adm-sec">
-          <label class="adm-lbl">2. Експозиція на сторінці художника:</label>
+          <label class="adm-lbl">3. Експозиція на сторінці художника:</label>
           <div class="adm-row">
             <select id="adm-exp-sel" class="adm-in"></select>
             <button class="adm-btn adm-btn-del" id="adm-del-exp">Видалити</button>
@@ -93,7 +97,7 @@
 
         <!-- Рівень 3: Картини обраної експозиції -->
         <div class="adm-sec">
-          <label class="adm-lbl">3. Картини обраної експозиції:</label>
+          <label class="adm-lbl">4. Картини обраної експозиції:</label>
           <div class="adm-drop" id="adm-dropzone">
             Перетягніть сюди файли (Drag &amp; Drop) або натисніть для вибору картин
             <input type="file" id="adm-file-input" multiple accept="image/*" style="display:none;">
