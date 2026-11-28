@@ -43,7 +43,7 @@
   modal.innerHTML = `
     <div class="adm-box">
       <button class="adm-close" id="adm-x">&times;</button>
-      <h3>Адмін-студія виставок <span style="font-size:0.75rem;color:#4ade80;border:1px solid rgba(74,222,128,0.45);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;">v7.1</span></h3>
+      <h3>Адмін-студія виставок <span style="font-size:0.75rem;color:#4ade80;border:1px solid rgba(74,222,128,0.45);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;">v7.3</span></h3>
 
       <div id="adm-auth">
         <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:12px;">Вхід через сервер Render:</p>
@@ -79,6 +79,7 @@
             <input type="file" id="adm-tile-input" accept="image/*" style="display:none;">
             <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn">Титульна плитка</button>
           </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:8px;"><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-artist-name" class="adm-in" placeholder="Імʼя художника"><input type="text" autocomplete="off" id="adm-edit-artist-cat" class="adm-in" placeholder="Категорія"></div><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-artist-sub" class="adm-in" placeholder="Підзаголовок / опис зали"></div><div class="adm-row" style="margin-bottom:0;"><input type="text" autocomplete="off" id="adm-edit-artist-glow" class="adm-in" placeholder="rgba(212, 175, 55, 0.55)"><input type="color" id="adm-edit-artist-color" value="#d4af37" style="width:42px;height:36px;border:1px solid rgba(212,175,55,0.5);border-radius:8px;background:#06070a;cursor:pointer;padding:2px;"><button type="button" class="adm-btn" id="adm-save-artist-meta">Зберегти параметри зали</button></div></div>
         </div>
 
         <!-- Рівень 2: Експозиції обраного художника -->
@@ -93,6 +94,7 @@
             <input type="text" autocomplete="off" id="adm-new-exp-folder" class="adm-in" placeholder="Папка (напр. pov2)">
             <button class="adm-btn" id="adm-add-exp">+ Додати</button>
           </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:8px;"><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-exp-badge" class="adm-in" style="max-width:150px;" placeholder="POV 1"><input type="text" autocomplete="off" id="adm-edit-exp-title" class="adm-in" placeholder="Назва обраної експозиції"></div><div class="adm-row" style="margin-bottom:0;"><input type="text" autocomplete="off" id="adm-edit-exp-desc" class="adm-in" placeholder="Опис експозиції"><button type="button" class="adm-btn adm-btn-sec" id="adm-save-exp-meta">Оновити експозицію</button></div></div>
         </div>
 
         <!-- Рівень 3: Картини обраної експозиції -->
@@ -177,7 +179,7 @@
       artist.tileImage = artist.id + 'title.webp';
       artist.customTileData = webpData;
       saveData(data);
-      refreshTilePreview(artist);
+      refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g)_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)"; }
       statusEl.textContent = 'Титульну плитку ' + artist.tileImage + ' підготовлено! Натисніть «Опублікувати на сайт».';
     };
   }
@@ -189,7 +191,7 @@
     else if (data.some(a => a.id === pageId)) artistSel.value = pageId;
 
     const artist = data.find(a => a.id === artistSel.value);
-    refreshTilePreview(artist);
+    refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g)_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)"; }
     const secs = artist && artist.sections ? artist.sections : [];
     expSel.innerHTML = secs.length
       ? secs.map(s => `<option value="${s.id}">${s.title} (${s.artworksCount || 0})</option>`).join('')
@@ -199,7 +201,7 @@
   }
 
   function renderThumbs() {
-    thumbsGrid.innerHTML = '';
+    thumbsGrid.innerHTML = ''; const _a0=getData().find(x=>x.id===artistSel.value),_s0=_a0&&_a0.sections?_a0.sections.find(s=>s.id===expSel.value):null, _eb=document.getElementById("adm-edit-exp-badge"),_et=document.getElementById("adm-edit-exp-title"),_ed=document.getElementById("adm-edit-exp-desc"); if(_eb)_eb.value=_s0?(_s0.badge||""):""; if(_et)_et.value=_s0?(_s0.title||""):""; if(_ed)_ed.value=_s0?(_s0.desc||""):"";
     const data = getData();
     const artist = data.find(a => a.id === artistSel.value);
     const sec = artist && artist.sections ? artist.sections.find(s => s.id === expSel.value) : null;
@@ -338,7 +340,7 @@
     statusEl.textContent = `Художника «${name}» додано! Скопіюйте hall-template.html у ${id}.html.`;
   };
 
-  document.getElementById('adm-del-artist').onclick = () => {
+  const _cp=document.getElementById("adm-edit-artist-color"); if(_cp){_cp.oninput=(e)=>{const h=e.target.value,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),gi=document.getElementById("adm-edit-artist-glow");if(gi)gi.value=`rgba(${r}, ${g}, ${b}, 0.55)`;};} const _sm=document.getElementById("adm-save-artist-meta"); if(_sm){_sm.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const nn=document.getElementById("adm-edit-artist-name").value.trim(),nc=document.getElementById("adm-edit-artist-cat").value.trim(),ns=document.getElementById("adm-edit-artist-sub").value.trim(),ng=document.getElementById("adm-edit-artist-glow").value.trim();if(!nn){statusEl.style.color="#f87171";statusEl.textContent="Введіть імʼя художника!";return;}a.artist=nn;a.category=nc||a.category;a.subtitle=ns||a.subtitle;if(ng)a.glowColor=ng;saveData(d);refreshUI(a.id,expSel.value);statusEl.style.color="#4ade80";statusEl.textContent="Параметри зали збережено!";};} const _se=document.getElementById("adm-save-exp-meta"); if(_se){_se.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!s){statusEl.textContent="Оберіть експозицію!";return;}const b=document.getElementById("adm-edit-exp-badge").value.trim(),t=document.getElementById("adm-edit-exp-title").value.trim(),ds=document.getElementById("adm-edit-exp-desc").value.trim();if(!t){statusEl.style.color="#f87171";statusEl.textContent="Введіть назву експозиції!";return;}s.badge=b;s.title=t;s.desc=ds;saveData(d);refreshUI(a.id,s.id);statusEl.style.color="#4ade80";statusEl.textContent="Експозицію оновлено!";};} document.getElementById("adm-del-artist").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const typed=prompt(`УВАГА! Видалити всю залу ${a.artist} (ID: ${a.id})?\nВведіть точний ID зали (${a.id}):`);if(typed===null)return;if(typed.trim()!==a.id){statusEl.style.color="#f87171";statusEl.textContent="Скасовано: невірний ID.";return;}saveData(d.filter(x=>x.id!==a.id));refreshUI();statusEl.style.color="#fbbf24";statusEl.textContent="Залу видалено!";}; if(false){
     const id = artistSel.value;
     if (!id || !confirm('Видалити сторінку цього художника зі списку?')) return;
     saveData(getData().filter(a => a.id !== id));
@@ -366,7 +368,7 @@
     statusEl.textContent = 'Нову експозицію додано!';
   };
 
-  document.getElementById('adm-del-exp').onclick = () => {
+  document.getElementById("adm-del-exp").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!a||!s)return;const typed=prompt(`Видалити експозицію ${s.title} (${s.artworksCount||0})?\nВведіть DELETE для підтвердження:`);if(typed===null)return;if(typed.trim().toUpperCase()!=="DELETE"){statusEl.style.color="#f87171";statusEl.textContent="Видалення скасовано.";return;}a.sections=a.sections.filter(x=>x.id!==s.id);saveData(d);refreshUI(a.id);statusEl.style.color="#fbbf24";statusEl.textContent="Експозицію видалено!";}; if(false){
     const data = getData();
     const artist = data.find(a => a.id === artistSel.value);
     if (!artist || !expSel.value || !confirm('Видалити цю експозицію?')) return;
