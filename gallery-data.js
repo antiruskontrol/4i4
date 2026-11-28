@@ -138,5 +138,37 @@ const EXHIBITIONS_DATA = [
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
+  },
+  {
+    "id": "boychuk",
+    "artist": "Михайло Бойчук",
+    "category": "Нова зала",
+    "subtitle": "Персональна виставкова зала: Михайло Бойчук.",
+    "folder": "images/boychuk",
+    "tileImage": "boychuktitle.webp",
+    "pageUrl": "boychuk.html",
+    "glowColor": "rgba(212, 175, 55, 0.55)",
+    "sections": [
+      {
+        "id": "exp-1795882799354",
+        "badge": "POV",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/boychuk/pov2",
+        "coverImage": "images/boychuk/pov2/1.webp",
+        "artworksCount": 0,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1795882832656",
+        "badge": "POV №2",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/boychuk/pov2",
+        "coverImage": "images/boychuk/pov2/1.webp",
+        "artworksCount": 16,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      }
+    ]
   }
 ];
