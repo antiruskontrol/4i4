@@ -106,5 +106,37 @@ const EXHIBITIONS_DATA = [
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
+  },
+  {
+    "id": "bohomazov",
+    "artist": "Олександр Богомазов",
+    "category": "Нова зала",
+    "subtitle": "Персональна виставкова зала: Олександр Богомазов.",
+    "folder": "images/bohomazov",
+    "tileImage": "bohomazovtitle.webp",
+    "pageUrl": "bohomazov.html",
+    "glowColor": "rgba(212, 175, 55, 0.55)",
+    "sections": [
+      {
+        "id": "exp-1795882550292",
+        "badge": "POV",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/bohomazov/pov1",
+        "coverImage": "images/bohomazov/pov1/1.webp",
+        "artworksCount": 0,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1795882564449",
+        "badge": "POV №2",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/bohomazov/pov2",
+        "coverImage": "images/bohomazov/pov2/1.webp",
+        "artworksCount": 23,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      }
+    ]
   }
 ];
