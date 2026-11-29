@@ -159,7 +159,7 @@ const EXHIBITIONS_DATA = [
     "folder": "images/malevich",
     "tileImage": "malevichtitle.webp",
     "pageUrl": "malevich.html",
-    "glowColor": "rgba(15, 207, 255, 0.55)",
+    "glowColor": "rgba(244, 87, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1795940063182",
@@ -179,6 +179,26 @@ const EXHIBITIONS_DATA = [
         "folder": "images/malevich/pov3",
         "coverImage": "images/malevich/pov3/1.webp",
         "artworksCount": 21,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1795949487626",
+        "badge": "",
+        "title": "Казимир Малевич: Стилі - Наївне мистецтво (Примітивізм)",
+        "desc": "",
+        "folder": "images/malevich/pov3",
+        "coverImage": "images/malevich/pov3/1.webp",
+        "artworksCount": 0,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1795949938023",
+        "badge": "POV №4",
+        "title": "Казимир Малевич: Стилі - Наївне мистецтво (Примітивізм)",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/malevich/pov4",
+        "coverImage": "images/malevich/pov4/1.webp",
+        "artworksCount": 22,
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
