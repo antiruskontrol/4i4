@@ -556,9 +556,9 @@
     try { const tRes = await fetch('./hall-template.html'); if (tRes.ok) tplHtml = await tRes.text(); } catch {}
 
     clean.forEach(a => {
-      if (tplHtml && a.pageUrl && a.pageUrl !== '#' && !['prymachenko.html', 'narbut.html', 'marchuk.html'].includes(a.pageUrl)) {
+      if (tplHtml && a.pageUrl && a.pageUrl !== '#') {
         const customHtml = tplHtml
-          .replace(/Марія Примаченко/g, a.artist)
+          .replace(/Марія Примаченко/g, a.artist).replace(/Магічний світ українського наїву: автентична спадщина та сучасні візуальні переосмислення\./g, a.subtitle || ('Персональна цифрова галерея: ' + a.artist))
           .replace(/\{\{ARTIST_NAME\}\}/g, a.artist)
           .replace(/\{\{ARTIST_CAT\}\}/g, a.category || 'Цифрова галерея')
           .replace(/\{\{ARTIST_SUB\}\}/g, a.subtitle || ('Персональна цифрова галерея: ' + a.artist))
