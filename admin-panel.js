@@ -265,15 +265,14 @@
       const rawFolder = (newFolderEl && newFolderEl.value.trim()) ? newFolderEl.value.trim().replace(/^\/+|\/+$/g, '') : `pov${povNum}`;
       const basePrefix = `images/${artist.id}/`;
       const folder = rawFolder.startsWith(basePrefix) ? rawFolder : basePrefix + rawFolder.split('/').pop();
-      const newId = 'exp-' + Date.now();
+      const existingSec = artist.sections.find(x => x.title.trim().toLowerCase() === title.trim().toLowerCase()); if (existingSec) { expSel.value = existingSec.id; newTitleEl.value = ''; if (newFolderEl) newFolderEl.value = ''; } else { const newId = 'exp-' + Date.now();
       artist.sections.push({
         id: newId, badge: `POV №${povNum}`, title, desc: 'Кураторська експозиція.',
         folder, coverImage: `${folder}/1.webp`, artworksCount: 0, glowColor: 'rgba(56, 189, 248, 0.55)'
       });
       expSel.innerHTML += `<option value="${newId}">${title}</option>`;
       expSel.value = newId;
-      newTitleEl.value = ''; if (newFolderEl) newFolderEl.value = '';
-    }
+      newTitleEl.value = ''; if (newFolderEl) newFolderEl.value = ''; } }
     const sec = artist && artist.sections ? artist.sections.find(s => s.id === expSel.value) : null;
     if (sec && sec.id === 'originals' && !confirm('Увага! Обрано першу плитку "Оригінали". Додати картини саме туди? (Скасувати — якщо хочете створити нову експозицію)')) {
       statusEl.textContent = 'Скасовано. Введіть назву нової експозиції у поле вище.'; return;
@@ -358,7 +357,7 @@
     const basePrefix = `images/${artist.id}/`;
     const folder = rawFolder.startsWith(basePrefix) ? rawFolder : basePrefix + rawFolder.split('/').pop();
     if (!artist.sections) artist.sections = [];
-    const newId = 'exp-' + Date.now();
+    const existingSec = artist.sections.find(x => x.title.trim().toLowerCase() === title.trim().toLowerCase()); if (existingSec) { expSel.value = existingSec.id; newTitleEl.value = ''; if (newFolderEl) newFolderEl.value = ''; } else { const newId = 'exp-' + Date.now();
     artist.sections.push({
       id: newId, badge: 'POV', title, desc: 'Кураторська експозиція.',
       folder, coverImage: `${folder}/1.webp`, artworksCount: 0, glowColor: 'rgba(56, 189, 248, 0.55)'
@@ -368,7 +367,7 @@
     statusEl.textContent = 'Нову експозицію додано!';
   };
 
-  document.getElementById("adm-del-exp").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!a||!s)return;const typed=prompt(`Видалити експозицію ${s.title} (${s.artworksCount||0})?\nВведіть DELETE для підтвердження:`);if(typed===null)return;if(typed.trim().toUpperCase()!=="DELETE"){statusEl.style.color="#f87171";statusEl.textContent="Видалення скасовано.";return;}a.sections=a.sections.filter(x=>x.id!==s.id);saveData(d);refreshUI(a.id);statusEl.style.color="#fbbf24";statusEl.textContent="Експозицію видалено!";}; if(false){
+  document.getElementById("adm-del-exp").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!a||!s)return;if(!confirm(`Видалити експозицію «${s.title}» (${s.artworksCount||0})?`))return;a.sections=a.sections.filter(x=>x.id!==s.id);saveData(d);refreshUI(a.id);statusEl.style.color="#fbbf24";statusEl.textContent="Експозицію видалено!";}; if(false){
     const data = getData();
     const artist = data.find(a => a.id === artistSel.value);
     if (!artist || !expSel.value || !confirm('Видалити цю експозицію?')) return;
