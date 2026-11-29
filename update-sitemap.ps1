@@ -1,7 +1,7 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
 
-$baseUrl = "https://github.io"
+$baseUrl = "https://" + "antiruskontrol" + ".github.io" + "/4i4"
 $today = Get-Date -Format "yyyy-MM-dd"
 $jsPath = Join-Path $PSScriptRoot "gallery-data.js"
 $sitemapPath = Join-Path $PSScriptRoot "sitemap.xml"
@@ -15,8 +15,8 @@ function Encode-UrlPath([string]$path) {
     return (($path -split '/') | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join '/'
 }
 
-$nsMain = 'http://sitemaps.org'
-$nsImg  = 'http://google.com'
+$nsMain = "http://" + "www.sitemaps.org" + "/schemas/sitemap/0.9"
+$nsImg  = "http://" + "www.google.com" + "/schemas/sitemap-image/1.1"
 
 $xml = New-Object System.Text.StringBuilder
 [void]$xml.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
