@@ -272,7 +272,7 @@
       });
       expSel.innerHTML += `<option value="${newId}">${title}</option>`;
       expSel.value = newId;
-      newTitleEl.value = ''; if (newFolderEl) newFolderEl.value = ''; }
+      newTitleEl.value = ''; if (newFolderEl) newFolderEl.value = ''; } }
     const sec = artist && artist.sections ? artist.sections.find(s => s.id === expSel.value) : null;
     if (sec && sec.id === 'originals' && !confirm('Увага! Обрано першу плитку "Оригінали". Додати картини саме туди? (Скасувати — якщо хочете створити нову експозицію)')) {
       statusEl.textContent = 'Скасовано. Введіть назву нової експозиції у поле вище.'; return;
