@@ -159,7 +159,7 @@ const EXHIBITIONS_DATA = [
     "folder": "images/malevich",
     "tileImage": "malevichtitle.webp",
     "pageUrl": "malevich.html",
-    "glowColor": "rgba(229, 31, 255, 0.55)",
+    "glowColor": "rgba(175, 26, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1795940063182",
