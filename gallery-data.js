@@ -153,13 +153,13 @@ const EXHIBITIONS_DATA = [
   },
   {
     "id": "malevich",
-    "artist": "Казімір Малевич",
+    "artist": "Казимир Малевич",
     "category": "Нова зала",
-    "subtitle": "Персональна виставкова зала: Казімір Малевич.",
+    "subtitle": "Персональна виставкова зала: Казимир Малевич.",
     "folder": "images/malevich",
     "tileImage": "malevichtitle.webp",
     "pageUrl": "malevich.html",
-    "glowColor": "rgba(217, 26, 255, 0.55)",
+    "glowColor": "rgba(15, 207, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1795940063182",
@@ -169,6 +169,16 @@ const EXHIBITIONS_DATA = [
         "folder": "images/malevich/pov2",
         "coverImage": "images/malevich/pov2/1.webp",
         "artworksCount": 2,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1795949244013",
+        "badge": "",
+        "title": "Казимир Малевич: Стилі - Імпресіонізм",
+        "desc": "",
+        "folder": "images/malevich/pov3",
+        "coverImage": "images/malevich/pov3/1.webp",
+        "artworksCount": 21,
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
