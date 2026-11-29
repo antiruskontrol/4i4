@@ -159,13 +159,13 @@ const EXHIBITIONS_DATA = [
     "folder": "images/malevich",
     "tileImage": "malevichtitle.webp",
     "pageUrl": "malevich.html",
-    "glowColor": "rgba(175, 26, 255, 0.55)",
+    "glowColor": "rgba(217, 26, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1795940063182",
-        "badge": "POV №2",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "",
         "folder": "images/malevich/pov2",
         "coverImage": "images/malevich/pov2/1.webp",
         "artworksCount": 2,
