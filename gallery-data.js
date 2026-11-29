@@ -173,22 +173,12 @@ const EXHIBITIONS_DATA = [
       },
       {
         "id": "exp-1795949244013",
-        "badge": "",
+        "badge": "Стилі - Імпресіонізм",
         "title": "Казимир Малевич: Стилі - Імпресіонізм",
-        "desc": "",
+        "desc": "Імпресіонізм",
         "folder": "images/malevich/pov3",
         "coverImage": "images/malevich/pov3/1.webp",
         "artworksCount": 21,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
-      },
-      {
-        "id": "exp-1795949487626",
-        "badge": "",
-        "title": "Казимир Малевич: Стилі - Наївне мистецтво (Примітивізм)",
-        "desc": "",
-        "folder": "images/malevich/pov3",
-        "coverImage": "images/malevich/pov3/1.webp",
-        "artworksCount": 0,
         "glowColor": "rgba(56, 189, 248, 0.55)"
       },
       {
