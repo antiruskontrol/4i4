@@ -150,5 +150,37 @@ const EXHIBITIONS_DATA = [
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
+  },
+  {
+    "id": "malevich",
+    "artist": "Казімір Малевич",
+    "category": "Нова зала",
+    "subtitle": "Персональна виставкова зала: Казімір Малевич.",
+    "folder": "images/malevich",
+    "tileImage": "malevichtitle.webp",
+    "pageUrl": "malevich.html",
+    "glowColor": "rgba(229, 31, 255, 0.55)",
+    "sections": [
+      {
+        "id": "exp-1795940039626",
+        "badge": "POV",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/malevich/pov1",
+        "coverImage": "images/malevich/pov1/1.webp",
+        "artworksCount": 0,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1795940063182",
+        "badge": "POV №2",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/malevich/pov2",
+        "coverImage": "images/malevich/pov2/1.webp",
+        "artworksCount": 2,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      }
+    ]
   }
 ];
