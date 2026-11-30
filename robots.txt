@@ -1,3 +1,1 @@
-User-agent: *
-Allow: /
-Sitemap: https://antiruskontrol.github.io/4i4/sitemap.xml
+User-agent: *nAllow: /nnSitemap: https://github.iositemap.xmln
