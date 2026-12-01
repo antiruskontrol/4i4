@@ -16,7 +16,7 @@ const EXHIBITIONS_DATA = [
         "desc": "Золотий фонд українського народного декоративного живопису (експозиція готується).",
         "folder": "images/prymachenko/originals",
         "coverImage": "images/prymachenko/originals/1.webp",
-        "artworksCount": 160,
+        "artworksCount": 150,
         "glowColor": "rgba(212, 175, 55, 0.55)"
       },
       {
@@ -183,9 +183,9 @@ const EXHIBITIONS_DATA = [
       },
       {
         "id": "exp-1795949938023",
-        "badge": "POV №4",
+        "badge": "Стилі - Наївне мистецтво",
         "title": "Казимир Малевич: Стилі - Наївне мистецтво (Примітивізм)",
-        "desc": "Кураторська експозиція.",
+        "desc": "Примітивізм",
         "folder": "images/malevich/pov4",
         "coverImage": "images/malevich/pov4/1.webp",
         "artworksCount": 22,
