@@ -214,5 +214,27 @@ const EXHIBITIONS_DATA = [
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
+  },
+  {
+    "id": "yablonska-tetyana",
+    "artist": "Тетьяна Яблонська",
+    "category": "Нова зала",
+    "subtitle": "Персональна виставкова зала: Тетьяна Яблонська.",
+    "folder": "images/yablonska-tetyana",
+    "tileImage": "yablonska-tetyanatitle.webp",
+    "pageUrl": "yablonska-tetyana.html",
+    "glowColor": "rgba(255, 31, 195, 0.55)",
+    "sections": [
+      {
+        "id": "exp-1796382437015",
+        "badge": "POV №1",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/yablonska-tetyana/pov1",
+        "coverImage": "images/yablonska-tetyana/pov1/1.webp",
+        "artworksCount": 87,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      }
+    ]
   }
 ];
