@@ -201,23 +201,13 @@ const EXHIBITIONS_DATA = [
     "folder": "images/gorska-alla",
     "tileImage": "gorska-allatitle.webp",
     "pageUrl": "gorska-alla.html",
-    "glowColor": "rgba(31, 255, 188, 0.55)",
+    "glowColor": "rgba(20, 255, 177, 0.55)",
     "sections": [
       {
-        "id": "exp-1796380147177",
-        "badge": "POV",
-        "title": "оригінали",
-        "desc": "Кураторська експозиція.",
-        "folder": "images/gorska-alla/pov1",
-        "coverImage": "images/gorska-alla/pov1/1.webp",
-        "artworksCount": 0,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
-      },
-      {
         "id": "exp-1796380205102",
-        "badge": "POV №2",
+        "badge": "Алла Горська",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "",
         "folder": "images/gorska-alla/pov2",
         "coverImage": "images/gorska-alla/pov2/1.webp",
         "artworksCount": 32,
