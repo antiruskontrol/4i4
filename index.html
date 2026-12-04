@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Студія розробки «4і4» Чагарники і Чорнобривці — веб-продакшн та AI-копілоти</title>
+  <meta name="description" content="Веб-продакшн студія повного циклу «4і4» (Чагарники і Чорнобривці) з командою тренованих AI-копілотів для прорахунку бюджету та ризиків. Розробка сайтів, розширень, застосунків та цифрових галерей і віртуальних арт-виставок.">
   
   <link rel="canonical" href="https://antiruskontrol.github.io/4i4/" />
   <meta name="google-site-verification" content="IJ17HxF8FHXw9MX0QTGxkdBEhR-vreJXlMTeiUUTC1k" />
@@ -12,14 +13,38 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="144x144" href="favicon.png">
 
-  <!-- Якщо підключаєш шрифти Google Fonts, встав сюди повне посилання на конкретний шрифт -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
-  <script src="page-transition.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Студія розробки «4і4» (Чагарники і Чорнобривці) — веб-продакшн та AI-копілоти">
+  <meta property="og:description" content="Веб-продакшн студія повного циклу з тренованими AI-копілотами для оцінки бюджету, ризиків та виробництва цифрових продуктів.">
+  <meta property="og:url" content="https://antiruskontrol.github.io/4i4/">
+  <meta property="og:image" content="https://antiruskontrol.github.io/4i4/poster1.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Студія розробки «4і4» — Чагарники і Чорнобривці",
+    "alternateName": ["АртВеб студія Чагарники і Чорнобривці", "4i4 Studio"],
+    "url": "https://antiruskontrol.github.io/4i4/",
+    "logo": "https://antiruskontrol.github.io/4i4/poster1.png",
+    "description": "Повноцінна веб-продакшн студія з командою тренованих AI-копілотів для пресейлу, прорахунку бюджету й ризиків та розробки вебсайтів, розширень і цифрових арт-проєктів.",
+    "knowsAbout": [
+      "Веб-розробка",
+      "AI-копілоти для бізнесу та продакшну",
+      "Оцінка бюджету та ризиків IT-проєктів",
+      "Цифрові галереї та віртуальні виставки",
+      "UI/UX дизайн та веб-розробка"
+    ]
+  }
+  </script>
+
+  <script src="page-transition.js"></script>
+
   <style>
-    body, html { margin: 0; padding: 0; width: 100%; height: 100%; }
-  </style>
     body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: 'Montserrat', sans-serif; animation: fadeInPage .8s ease-out forwards; }
     @keyframes fadeInPage { from { opacity: 0; } to { opacity: 1; } }
     #intro-container { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
@@ -40,30 +65,8 @@
     #video-transition-overlay.is-playing { opacity: 1; pointer-events: all; }
     #transition-video { width: 100%; height: 100%; object-fit: contain; max-width: 900px; }
   </style>
-  <meta name="description" content="Веб-продакшн студія повного циклу «4і4» (Чагарники і Чорнобривці) з командою тренованих AI-копілотів для прорахунку бюджету та ризиків. Розробка сайтів, розширень, застосунків та цифрових галерей і віртуальних арт-виставок.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Студія розробки «4і4» (Чагарники і Чорнобривці) — веб-продакшн та AI-копілоти">
-  <meta property="og:description" content="Веб-продакшн студія повного циклу з тренованими AI-копілотами для оцінки бюджету, ризиків та виробництва цифрових продуктів.">
-  <meta property="og:url" content="https://antiruskontrol.github.io/4i4/">
-  <meta property="og:image" content="https://antiruskontrol.github.io/4i4/poster1.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Студія розробки «4і4» — Чагарники і Чорнобривці",
-    "alternateName": ["АртВеб студія Чагарники і Чорнобривці", "4i4 Studio"],
-    "url": "https://antiruskontrol.github.io/4i4/",
-    "logo": "https://antiruskontrol.github.io/4i4/poster1.png",
-    "description": "Повноцінна веб-продакшн студія з командою тренованих AI-копілотів для пресейлу, прорахунку бюджету й ризиків та розробки вебсайтів, розширень і цифрових арт-проєктів.",
-    "knowsAbout": [
-      "Веб-розробка",
-      "AI-копілоти для бізнесу та продакшну",
-      "Оцінка бюджету та ризиків IT-проєктів",
-      "Цифрові галереї та віртуальні виставки", "UI/UX дизайн та веб-розробка"
-    ]
-  }
-  </script>
 </head>
+
 <body>
   <div id="video-transition-overlay"><video id="transition-video" src="./transmit.mp4" playsinline preload="auto"></video></div>
   <header class="top-navbar"><nav class="nav-line" aria-label="Головна навігація">
