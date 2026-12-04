@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const BASE_URL = 'https://github.io';
+const BASE_URL = 'https://antiruskontrol.github.io/4i4';
 const TODAY = new Date().toISOString().split('T')[0];
 
 function escapeXml(str = '') {
@@ -50,8 +50,8 @@ if (addedGalleries.length > 0) {
 // 3. Генеруємо повний валідний sitemap.xml
 const lines = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://sitemaps.org"',
-  '        xmlns:image="http://google.com">'
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
 ];
 
 // Головна сторінка
