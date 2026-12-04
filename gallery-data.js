@@ -232,7 +232,7 @@ const EXHIBITIONS_DATA = [
         "desc": "Кураторська експозиція.",
         "folder": "images/yablonska-tetyana/pov1",
         "coverImage": "images/yablonska-tetyana/pov1/1.webp",
-        "artworksCount": 87,
+        "artworksCount": 86,
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
