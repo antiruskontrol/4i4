@@ -1,5 +1,5 @@
 (function () {
-  var SITE_BASE = "https://github.io";
+  var SITE_BASE = "https://antiruskontrol.github.io/4i4";
   var apiBase = "https://fouri4-copilot-backend.onrender.com";
   var adminToken = sessionStorage.getItem("4i4_admin_token") || "";
   var memProjects = JSON.parse(localStorage.getItem("4i4_projects_draft") || "null") || JSON.parse(JSON.stringify(window.PROJECTS_DATA || []));
