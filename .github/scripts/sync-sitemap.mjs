@@ -103,23 +103,6 @@ for (const artist of exhibitions) {
     lines.push('    </image:image>');
   }
 
-  for (const section of artist.sections || []) {
-    const count = Number(section.artworksCount) || 0;
-    for (let i = 1; i <= count; i++) {
-      const imgPath = encodeUrlPath(`${section.folder}/${i}.webp`);
-      const safeTitle = escapeXml(`${artist.artist}: ${section.title} — №${i}`);
-      const safeCaption = section.desc && section.desc.trim() ? escapeXml(section.desc.trim()) : '';
-
-      lines.push('    <image:image>');
-      lines.push(`      <image:loc>${BASE_URL}/${imgPath}</image:loc>`);
-      lines.push(`      <image:title>${safeTitle}</image:title>`);
-      if (safeCaption) {
-        lines.push(`      <image:caption>${safeCaption}</image:caption>`);
-      }
-      lines.push('    </image:image>');
-    }
-  }
-
   lines.push('  </url>');
 }
 

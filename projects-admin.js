@@ -212,7 +212,15 @@ a.download = "projects-data.js"; a.click();
 document.getElementById("adm-publish-btn").onclick = function () {
 var st = document.getElementById("adm-status-msg"); if (!st) { st = document.createElement("div"); st.id = "adm-status-msg"; st.style.cssText = "padding:6px 14px;font-size:12px;font-weight:600;"; var pubBtn = document.getElementById("adm-publish-btn"); if (pubBtn && pubBtn.parentElement) pubBtn.parentElement.appendChild(st); else document.body.appendChild(st); } st.style.color = "#38bdf8"; st.textContent = "Збереження карток та публікація в GitHub...";
 var toB64 = function (str) { return btoa(unescape(encodeURIComponent(str))); };
-var jsRaw = "window.PROJECTS_DATA = " + JSON.stringify(memProjects, null, 2) + ";\n";
+var cleanProjects = JSON.parse(JSON.stringify(memProjects));
+cleanProjects.forEach(function (pr) {
+  (pr.blocks || []).forEach(function (b) {
+    if (b.type === "gallery" && Array.isArray(b.items)) {
+      b.items.forEach(function (it) { if (it.repoPath && String(it.src || "").startsWith("data:")) it.src = it.repoPath; });
+    }
+  });
+});
+var jsRaw = "window.PROJECTS_DATA = " + JSON.stringify(cleanProjects, null, 2) + ";\n";
 var files = [{ path: "projects-data.js", content: jsRaw, contentBase64: toB64(jsRaw) }];
 memProjects.forEach(function (pr) {
 var htmlRaw = buildCaseSeoHtml(pr);
