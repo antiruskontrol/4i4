@@ -110,12 +110,12 @@ const EXHIBITIONS_DATA = [
   {
     "id": "boychuk",
     "artist": "Михайло Бойчук",
-    "category": "Нова зала",
-    "subtitle": "Персональна виставкова зала: Михайло Бойчук.",
+    "category": "Монументалізм • Бойчукізм",
+    "subtitle": "Відродження української ікони у масштабних фресках: енергія кольору та символічних образів у творчості Михайла Бойчука.",
     "folder": "images/boychuk",
     "tileImage": "boychuktitle.webp",
     "pageUrl": "boychuk.html",
-    "glowColor": "rgba(212, 175, 55, 0.55)",
+    "glowColor": "rgba(252, 65, 3, 0.55)",
     "sections": [
       {
         "id": "exp-1795882832656",
