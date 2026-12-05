@@ -301,7 +301,7 @@ function renderWorkspace() {
       '<div><label style="font-size:0.78rem;color:#94a3b8;">Категорія / бейдж</label><input data-p-field="category" value="' + esc(p.category || "") + '" style="' + inpStyle + '"></div>' +
       '<div><label style="font-size:0.78rem;color:#94a3b8;">Логотип / обкладинка (WebP)</label>' +
 '<div style="display:flex;gap:8px;align-items:center;">' +
-'<img id="adm-logo-preview" src="' + esc(memMediaFiles[p.logo] || p.logo || "") + '" onerror="this.style.opacity=''0.2''" style="width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid #38bdf8;background:#060b19;flex-shrink:0;">' +
+'<img id="adm-logo-preview" src="' + esc(memMediaFiles[p.logo] || p.logo || "") + '" style="width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid #38bdf8;background:#060b19;flex-shrink:0;">' +
 '<input data-p-field="logo" value="' + esc(p.logo || "") + '" style="' + inpStyle + '">' +
 '<label style="padding:9px 12px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#6ee7b7;cursor:pointer;font-size:0.8rem;white-space:nowrap;flex-shrink:0;">📁 Файл<input type="file" id="adm-logo-upload" accept="image/*" style="display:none;"></label>' +
 '</div></div>' +
