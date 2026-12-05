@@ -3,8 +3,8 @@ window.PROJECTS_DATA = [
     "id": "ai-copilot-4i4",
     "title": "AI-Копілот Студії 4і4",
     "category": "Штучний інтелект та автоматизація",
-    "logo": "images/projects/copilot-logo.svg",
-    "accentColor": "#10b981",
+    "logo": "C:\\Users\\Dell\\Documents\\GitHub\\4i4\\images\\prymachenko\\originals\\12.webp",
+    "accentColor": "#bc6bff",
     "assignedStaffId": "staff_01",
     "chatEnabled": true,
     "seo": {
