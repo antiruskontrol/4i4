@@ -3,7 +3,7 @@ window.PROJECTS_DATA = [
     "id": "ai-copilot-4i4",
     "title": "AI-Копілот Студії 4і4",
     "category": "Штучний інтелект та автоматизація",
-    "logo": "C:\\Users\\Dell\\Documents\\GitHub\\4i4\\images\\prymachenko\\originals\\12.webp",
+    "logo": "images\\prymachenko\\originals\\12.webp",
     "accentColor": "#bc6bff",
     "assignedStaffId": "staff_01",
     "chatEnabled": true,
