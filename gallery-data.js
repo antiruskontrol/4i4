@@ -113,9 +113,9 @@ const EXHIBITIONS_DATA = [
     "category": "Монументалізм • Бойчукізм",
     "subtitle": "Відродження української ікони у масштабних фресках: енергія кольору та символічних образів у творчості Михайла Бойчука.",
     "folder": "images/boychuk",
-    "tileImage": "boychuktitle.webp",
+    "tileImage": "boychuktitle_15580.webp",
     "pageUrl": "boychuk.html",
-    "glowColor": "rgba(252, 65, 3, 0.55)",
+    "glowColor": "rgba(220, 24, 24, 0.55)",
     "sections": [
       {
         "id": "exp-1795882832656",
