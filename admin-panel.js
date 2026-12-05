@@ -77,9 +77,24 @@
               <span id="adm-tile-hint" style="color:#94a3b8;font-size:0.76rem;">Будь-який формат -> автоматично у WebP</span>
             </div>
             <input type="file" id="adm-tile-input" accept="image/*" style="display:none;">
-            <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn">Титульна плитка</button>
+            <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn" title="Завантажити з файлу">📁 Файл</button>
+            <button type="button" class="adm-btn" id="adm-ai-tile-toggle" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#040814;">✨ AI-плитка</button>
           </div>
-          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:8px;"><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-artist-name" class="adm-in" placeholder="Імʼя художника"><input type="text" autocomplete="off" id="adm-edit-artist-cat" class="adm-in" placeholder="Категорія"></div><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-artist-sub" class="adm-in" placeholder="Підзаголовок / опис зали"></div><div class="adm-row" style="margin-bottom:0;"><input type="text" autocomplete="off" id="adm-edit-artist-glow" class="adm-in" placeholder="rgba(212, 175, 55, 0.55)"><input type="color" id="adm-edit-artist-color" value="#d4af37" style="width:42px;height:36px;border:1px solid rgba(212,175,55,0.5);border-radius:8px;background:#06070a;cursor:pointer;padding:2px;"><button type="button" class="adm-btn" id="adm-save-artist-meta">Зберегти параметри зали</button></div></div>
+          <div id="adm-ai-tile-box" style="display:none;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.45);border-radius:10px;padding:12px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+              <strong style="color:#38bdf8;font-size:0.84rem;">✨ AI-генератор титульної плитки</strong>
+              <button type="button" class="adm-btn adm-btn-sec" id="adm-ai-refresh-prompt" style="padding:5px 10px;font-size:0.74rem;">🔄 Оновити промпт з опису</button>
+            </div>
+            <textarea id="adm-ai-prompt" rows="3" class="adm-in" style="width:100%;margin-bottom:8px;font-size:0.82rem;" placeholder="Промпт для генерації обкладинки..."></textarea>
+            <div style="font-size:0.76rem;color:#94a3b8;margin-bottom:6px;">Оберіть референсні картини з зали (необовʼязково, до 3 шт.):</div>
+            <div id="adm-ai-refs-grid" style="display:flex;gap:6px;flex-wrap:wrap;max-height:110px;overflow-y:auto;margin-bottom:8px;"></div>
+            <div class="adm-row" style="margin-bottom:0;">
+              <input type="file" id="adm-ai-ref-file" accept="image/*" style="display:none;">
+              <button type="button" class="adm-btn adm-btn-sec" id="adm-ai-add-ref" style="padding:7px 10px;font-size:0.76rem;">+ Свій референс</button>
+              <button type="button" class="adm-btn" id="adm-ai-generate-btn" style="flex:1;background:linear-gradient(135deg,#22c55e,#10b981);color:#03130a;">Згенерувати обкладинку</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:8px;"><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-artist-name" class="adm-in" placeholder="Імʼя художника"><input type="text" autocomplete="off" id="adm-edit-artist-cat" class="adm-in" placeholder="Категорія"></div><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-artist-sub" class="adm-in" placeholder="Підзаголовок / опис зали"></div><div class="adm-row" style="margin-bottom:0;"><input type="text" autocomplete="off" id="adm-edit-artist-glow" class="adm-in" placeholder="rgba(212, 175, 55, 0.55)"><input type="color" id="adm-edit-artist-color" value="#d4af37" style="width:42px;height:36px;border:1px solid rgba(212,175,55,0.5);border-radius:8px;background:#06070a;cursor:pointer;padding:2px;"><button type="button" class="adm-btn adm-btn-sec" id="adm-wiki-fill-btn" style="border-color:#38bdf8;color:#38bdf8;">🔍 Wiki + AI</button><button type="button" class="adm-btn" id="adm-save-artist-meta">Зберегти параметри зали</button></div></div>
         </div>
 
         <!-- Рівень 2: Експозиції обраного художника -->
@@ -611,4 +626,181 @@
     gear.classList.remove('authed');
     modal.classList.remove('open');
   };
+
+  let lastGeneratedArtPrompt = '';
+  let customAiRefs = [];
+
+  function buildAutoTilePrompt(artist) {
+    if (!artist) return '';
+    if (lastGeneratedArtPrompt && lastGeneratedArtPrompt.includes(artist.artist)) return lastGeneratedArtPrompt;
+    const cat = document.getElementById('adm-edit-artist-cat')?.value || artist.category || '';
+    const sub = document.getElementById('adm-edit-artist-sub')?.value || artist.subtitle || '';
+    const expTitles = (artist.sections || []).map(s => s.title).filter(Boolean).join(', ');
+    return 'Museum digital exhibition cover tile art inspired by Ukrainian painter ' + artist.artist +
+      (cat ? ' (' + cat + ')' : '') + '. ' +
+      (sub ? 'Theme: ' + sub + '. ' : '') +
+      (expTitles ? 'Collections: ' + expTitles + '. ' : '') +
+      'Ornate dark gallery framing, rich painterly textures, symbolic Ukrainian modernist & folk motifs, dramatic museum lighting, vertical 3:4 composition, masterpiece quality, strictly no text, no letters, no watermarks.';
+  }
+
+  function renderAiRefs(artist) {
+    const grid = document.getElementById('adm-ai-refs-grid');
+    if (!grid || !artist) return;
+    grid.innerHTML = '';
+    const candidates = [];
+    (artist.sections || []).forEach(sec => {
+      const cnt = Math.min(sec.artworksCount || 0, 6);
+      for (let i = 0; i < cnt; i++) {
+        const src = (sec.customImages && sec.customImages[i]) || ('./' + sec.folder + '/' + (i + 1) + '.webp');
+        candidates.push(src);
+      }
+    });
+    customAiRefs.forEach(src => candidates.unshift(src));
+
+    if (!candidates.length) {
+      grid.innerHTML = '<span style="font-size:0.75rem;color:#64748b;">Немає завантажених картин у залі — генерація піде за описом.</span>';
+      return;
+    }
+
+    candidates.slice(0, 12).forEach((src, idx) => {
+      const wrap = document.createElement('label');
+      wrap.style.cssText = 'position:relative;width:48px;height:48px;border-radius:6px;overflow:hidden;border:1px solid rgba(56,189,248,0.4);cursor:pointer;flex-shrink:0;';
+      wrap.innerHTML = '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;"><input type="checkbox" class="adm-ai-ref-chk" value="' + src + '" ' + (idx === 0 && customAiRefs.length ? 'checked' : '') + ' style="position:absolute;top:2px;left:2px;accent-color:#22c55e;">';
+      grid.appendChild(wrap);
+    });
+  }
+
+  async function urlToDataUrl(url) {
+    if (url.startsWith('data:')) return url;
+    const res = await fetch(url);
+    const blob = await res.blob();
+    return await new Promise(r => {
+      const fr = new FileReader();
+      fr.onload = () => r(fr.result);
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  const wikiFillBtn = document.getElementById('adm-wiki-fill-btn');
+  if (wikiFillBtn) {
+    wikiFillBtn.onclick = async () => {
+      const adminPin = localStorage.getItem('adminPin') || '';
+      const nameVal = document.getElementById('adm-edit-artist-name')?.value.trim();
+      if (!nameVal) { statusEl.textContent = 'Вкажіть імʼя художника!'; return; }
+      wikiFillBtn.disabled = true;
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'Пошук у Вікіпедії та формування кураторського опису...';
+      try {
+        const r = await fetch(BACKEND_URL + '/api/artist-wiki-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ adminPin, artistName: nameVal })
+        });
+        const out = await r.json();
+        if (!r.ok) throw new Error(out.error || 'Помилка запиту');
+        const catEl = document.getElementById('adm-edit-artist-cat');
+        const subEl = document.getElementById('adm-edit-artist-sub');
+        const prEl = document.getElementById('adm-ai-prompt');
+        if (catEl && out.category) catEl.value = out.category;
+        if (subEl && out.subtitle) subEl.value = out.subtitle;
+        if (out.imagePrompt) {
+          lastGeneratedArtPrompt = out.imagePrompt;
+          if (prEl) prEl.value = out.imagePrompt;
+        }
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = 'Дані підтягнуто з джерела «' + (out.source || nameVal) + '»! Відредагуйте за потреби та збережіть.';
+      } catch (e) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Помилка автоопису: ' + e.message;
+      } finally {
+        wikiFillBtn.disabled = false;
+      }
+    };
+  }
+
+  const aiToggleBtn = document.getElementById('adm-ai-tile-toggle');
+  const aiTileBox = document.getElementById('adm-ai-tile-box');
+  if (aiToggleBtn && aiTileBox) {
+    aiToggleBtn.onclick = () => {
+      const isOpen = aiTileBox.style.display === 'block';
+      aiTileBox.style.display = isOpen ? 'none' : 'block';
+      if (!isOpen) {
+        const artist = getData().find(a => a.id === artistSel.value);
+        const prEl = document.getElementById('adm-ai-prompt');
+        if (prEl && !prEl.value.trim()) prEl.value = buildAutoTilePrompt(artist);
+        renderAiRefs(artist);
+      }
+    };
+  }
+
+  const aiRefPromptBtn = document.getElementById('adm-ai-refresh-prompt');
+  if (aiRefPromptBtn) {
+    aiRefPromptBtn.onclick = () => {
+      lastGeneratedArtPrompt = '';
+      const artist = getData().find(a => a.id === artistSel.value);
+      const prEl = document.getElementById('adm-ai-prompt');
+      if (prEl) prEl.value = buildAutoTilePrompt(artist);
+    };
+  }
+
+  const aiAddRefBtn = document.getElementById('adm-ai-add-ref');
+  const aiRefFileInp = document.getElementById('adm-ai-ref-file');
+  if (aiAddRefBtn && aiRefFileInp) {
+    aiAddRefBtn.onclick = () => { aiRefFileInp.value = ''; aiRefFileInp.click(); };
+    aiRefFileInp.onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const [webp] = await filesToWebp([file]);
+      if (webp) {
+        customAiRefs.push(webp);
+        const artist = getData().find(a => a.id === artistSel.value);
+        renderAiRefs(artist);
+      }
+    };
+  }
+
+  const aiGenBtn = document.getElementById('adm-ai-generate-btn');
+  if (aiGenBtn) {
+    aiGenBtn.onclick = async () => {
+      const adminPin = localStorage.getItem('adminPin') || '';
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      if (!artist) { statusEl.textContent = 'Оберіть залу художника!'; return; }
+      const prompt = document.getElementById('adm-ai-prompt')?.value.trim() || buildAutoTilePrompt(artist);
+      const checkedUrls = Array.from(document.querySelectorAll('.adm-ai-ref-chk:checked')).map(c => c.value).slice(0, 3);
+
+      aiGenBtn.disabled = true;
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'AI створює унікальну титульну плитку (10–20 сек)...';
+      try {
+        const refDataUrls = [];
+        for (const u of checkedUrls) {
+          try { refDataUrls.push(await urlToDataUrl(u)); } catch {}
+        }
+        const r = await fetch(BACKEND_URL + '/api/generate-tile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ adminPin, prompt, references: refDataUrls })
+        });
+        const out = await r.json();
+if (!r.ok || !out.dataUrl) throw new Error(out.error || 'Не вдалося згенерувати зображення');
+const rawBlob = await (await fetch(out.dataUrl)).blob();
+const rawFile = new File([rawBlob], 'ai-tile.png', { type: rawBlob.type || 'image/png' });
+const [webpTile] = await filesToWebp([rawFile]);
+if (!webpTile) throw new Error('Помилка конвертації у WebP');
+artist.tileImage = artist.id + 'title.webp';
+artist.customTileData = webpTile;
+saveData(data);
+refreshTilePreview(artist);
+statusEl.style.color = '#4ade80';
+statusEl.textContent = '✨ AI-плитку створено (' + (out.engine || 'AI') + ')! Натисніть «Опублікувати на сайт».';
+} catch (e) {
+statusEl.style.color = '#f87171';
+statusEl.textContent = 'Помилка генерації: ' + e.message;
+} finally {
+aiGenBtn.disabled = false;
+}
+};
+}
+
 })();
