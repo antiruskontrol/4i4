@@ -92,6 +92,7 @@
             <div class="adm-row" style="margin-bottom:0;">
               <input type="file" id="adm-ai-ref-file" accept="image/*" style="display:none;">
               <button type="button" class="adm-btn adm-btn-sec" id="adm-ai-add-ref" style="padding:7px 10px;font-size:0.76rem;">+ Свій референс</button>
+              <label style="display:flex;align-items:center;gap:5px;font-size:0.76rem;color:#e2e8f0;cursor:pointer;white-space:nowrap;"><input type="checkbox" id="adm-ai-burn-text" checked style="accent-color:#d4af37;"> З написом</label>
               <button type="button" class="adm-btn" id="adm-ai-generate-btn" style="flex:1;background:linear-gradient(135deg,#22c55e,#10b981);color:#03130a;">Згенерувати обкладинку</button>
             </div>
           </div>
@@ -787,7 +788,12 @@
 if (!r.ok || !out.dataUrl) throw new Error(out.error || 'Не вдалося згенерувати зображення');
 const rawBlob = await (await fetch(out.dataUrl)).blob();
 const rawFile = new File([rawBlob], 'ai-tile.png', { type: rawBlob.type || 'image/png' });
-const [webpTile] = await filesToWebp([rawFile]);
+let [webpTile] = await filesToWebp([rawFile]);
+        if (webpTile && document.getElementById('adm-ai-burn-text')?.checked) {
+          const tName = document.getElementById('adm-edit-artist-name')?.value.trim() || artist.artist || '';
+          const tCat = document.getElementById('adm-edit-artist-cat')?.value.trim() || artist.category || '';
+          webpTile = await burnTitleOnWebp(webpTile, tName, tCat);
+        }
 if (!webpTile) throw new Error('Помилка конвертації у WebP');
 artist.tileImage = artist.id + 'title.webp';
 artist.customTileData = webpTile;
@@ -835,5 +841,51 @@ aiGenBtn.disabled = false;
   }
   if (tilePreviewBtn) tilePreviewBtn.onclick = openTileFullPreview;
   if (tileThumbEl) { tileThumbEl.style.cursor = 'pointer'; tileThumbEl.title = 'Натисніть для повного перегляду'; tileThumbEl.onclick = openTileFullPreview; }
+
+
+  async function burnTitleOnWebp(webpDataUrl, title, category) {
+    return await new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const w = img.width || 768;
+        const h = img.height || 1024;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const grad = ctx.createLinearGradient(0, h * 0.56, 0, h);
+        grad.addColorStop(0, 'rgba(4, 6, 12, 0)');
+        grad.addColorStop(0.55, 'rgba(4, 6, 12, 0.74)');
+        grad.addColorStop(1, 'rgba(4, 6, 12, 0.96)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+        const padX = Math.round(w * 0.07);
+        const maxW = w - padX * 2;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+
+        const titleSize = Math.round(w * 0.068);
+        ctx.font = '700 ' + titleSize + 'px "Segoe UI", system-ui, sans-serif';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(title, w / 2, h - Math.round(h * 0.055), maxW);
+
+        if (category) {
+          const catSize = Math.round(w * 0.028);
+          ctx.font = '600 ' + catSize + 'px "Segoe UI", system-ui, sans-serif';
+          ctx.fillStyle = '#d4af37';
+          ctx.fillText(category.toUpperCase(), w / 2, h - Math.round(h * 0.055) - titleSize - 10, maxW);
+        }
+
+        resolve(c.toDataURL('image/webp', 0.9));
+      };
+      img.onerror = () => resolve(webpDataUrl);
+      img.src = webpDataUrl;
+    });
+  }
 
 })();
