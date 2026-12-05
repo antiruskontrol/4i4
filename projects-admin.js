@@ -211,15 +211,18 @@ a.download = "projects-data.js"; a.click();
 };
 document.getElementById("adm-publish-btn").onclick = function () {
 var st = document.getElementById("adm-status-msg"); if (!st) { st = document.createElement("div"); st.id = "adm-status-msg"; st.style.cssText = "padding:6px 14px;font-size:12px;font-weight:600;"; var pubBtn = document.getElementById("adm-publish-btn"); if (pubBtn && pubBtn.parentElement) pubBtn.parentElement.appendChild(st); else document.body.appendChild(st); } st.style.color = "#38bdf8"; st.textContent = "Збереження карток та публікація в GitHub...";
-var files = [{ path: "projects-data.js", content: "window.PROJECTS_DATA = " + JSON.stringify(memProjects, null, 2) + ";\n" }];
+var toB64 = function (str) { return btoa(unescape(encodeURIComponent(str))); };
+var jsRaw = "window.PROJECTS_DATA = " + JSON.stringify(memProjects, null, 2) + ";\n";
+var files = [{ path: "projects-data.js", content: jsRaw, contentBase64: toB64(jsRaw) }];
 memProjects.forEach(function (pr) {
-files.push({ path: "projects/" + pr.id + ".html", content: buildCaseSeoHtml(pr) });
+var htmlRaw = buildCaseSeoHtml(pr);
+files.push({ path: "projects/" + pr.id + ".html", content: htmlRaw, contentBase64: toB64(htmlRaw) });
 });
 Object.keys(memMediaFiles).forEach(function (path) { var parts = memMediaFiles[path].split(","); var b64 = parts[1] || parts[0]; if (b64) files.push({ path: path, contentBase64: b64 }); });
 var commitMsg = "feat(seo): оновлення кейсів та SEO-сторінок 4і4";
 var isLocal = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
 var targetUrl = isLocal ? "/api/local-publish" : (apiBase + "/api/publish");
-var reqBody = isLocal ? { message: commitMsg, files: files } : { password: adminToken, message: commitMsg, files: files };
+var reqBody = isLocal ? { message: commitMsg, files: files } : { adminPin: adminToken, commitMessage: commitMsg, files: files };
 
 fetch(targetUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reqBody) })
 .then(function (r) { return r.json().catch(function () { return {}; }).then(function (data) { if (!r.ok || data.ok === false) throw new Error(data.error || data.push || ("HTTP " + r.status)); return data; }); })
