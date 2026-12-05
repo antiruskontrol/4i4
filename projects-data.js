@@ -60,7 +60,7 @@ window.PROJECTS_DATA = [
     "id": "virtual-art-gallery",
     "title": "Віртуальна Галерея Українського Мистецтва",
     "category": "Цифрова спадщина та Web-експозиції",
-    "logo": "images/projects/gallery-logo.svg",
+    "logo": "images/projects/virtual-art-gallery-logo.webp",
     "accentColor": "#38bdf8",
     "assignedStaffId": "staff_02",
     "chatEnabled": true,
@@ -105,93 +105,6 @@ window.PROJECTS_DATA = [
       },
       {
         "label": "Замовити експозицію",
-        "type": "coop",
-        "color": "gold"
-      }
-    ]
-  },
-  {
-    "id": "project-53284",
-    "title": "Новий проєкт 4і4 тест",
-    "category": "AI / Веб-рішення",
-    "logo": "images/projects/copilot-logo.svg",
-    "accentColor": "#10b981",
-    "assignedStaffId": "staff_01",
-    "chatEnabled": true,
-    "seo": {
-      "metaTitle": "",
-      "metaDescription": "",
-      "keywords": "",
-      "schemaType": "SoftwareApplication"
-    },
-    "blocks": [
-      {
-        "type": "text",
-        "title": "Опис",
-        "content": ""
-      }
-    ],
-    "actions": [
-      {
-        "label": "Обговорити",
-        "type": "coop",
-        "color": "gold"
-      }
-    ]
-  },
-  {
-    "id": "project-77523",
-    "title": "Но33",
-    "category": "AI / Веб-рішення",
-    "logo": "images/projects/copilot-logo.svg",
-    "accentColor": "#10b981",
-    "assignedStaffId": "staff_01",
-    "chatEnabled": true,
-    "seo": {
-      "metaTitle": "",
-      "metaDescription": "",
-      "keywords": "",
-      "schemaType": "SoftwareApplication"
-    },
-    "blocks": [
-      {
-        "type": "text",
-        "title": "Опис",
-        "content": ""
-      }
-    ],
-    "actions": [
-      {
-        "label": "Обговорити",
-        "type": "coop",
-        "color": "gold"
-      }
-    ]
-  },
-  {
-    "id": "project-64364",
-    "title": "Новий проєкт 4і4555555",
-    "category": "AI / Веб-рішення",
-    "logo": "images/projects/copilot-logo.svg",
-    "accentColor": "#10b981",
-    "assignedStaffId": "staff_01",
-    "chatEnabled": true,
-    "seo": {
-      "metaTitle": "",
-      "metaDescription": "",
-      "keywords": "",
-      "schemaType": "SoftwareApplication"
-    },
-    "blocks": [
-      {
-        "type": "text",
-        "title": "Опис",
-        "content": ""
-      }
-    ],
-    "actions": [
-      {
-        "label": "Обговорити",
         "type": "coop",
         "color": "gold"
       }
