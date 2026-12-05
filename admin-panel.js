@@ -93,6 +93,7 @@
               <input type="file" id="adm-ai-ref-file" accept="image/*" style="display:none;">
               <button type="button" class="adm-btn adm-btn-sec" id="adm-ai-add-ref" style="padding:7px 10px;font-size:0.76rem;">+ Свій референс</button>
               <label style="display:flex;align-items:center;gap:5px;font-size:0.76rem;color:#e2e8f0;cursor:pointer;white-space:nowrap;"><input type="checkbox" id="adm-ai-burn-text" checked style="accent-color:#d4af37;"> З написом</label>
+              <button type="button" class="adm-btn adm-btn-sec" id="adm-ai-stamp-now" style="padding:7px 10px;font-size:0.74rem;" title="Прибрати вотермарку і додати напис на поточну плитку">✍️ На поточну</button>
               <button type="button" class="adm-btn" id="adm-ai-generate-btn" style="flex:1;background:linear-gradient(135deg,#22c55e,#10b981);color:#03130a;">Згенерувати обкладинку</button>
             </div>
           </div>
@@ -193,7 +194,7 @@
       statusEl.textContent = 'Конвертація титульної плитки у WebP...';
       const [webpData] = await filesToWebp([file]);
       if (!webpData) { statusEl.textContent = 'Не вдалося обробити зображення.'; return; }
-      artist.tileImage = artist.id + 'title.webp';
+      artist.tileImage = artist.id + 'title_' + Date.now().toString().slice(-5) + '.webp';
       artist.customTileData = webpData;
       saveData(data);
       refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g)_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)"; }
@@ -792,7 +793,7 @@ let [webpTile] = await filesToWebp([rawFile]);
         if (webpTile && document.getElementById('adm-ai-burn-text')?.checked) {
           const tName = document.getElementById('adm-edit-artist-name')?.value.trim() || artist.artist || '';
           const tCat = document.getElementById('adm-edit-artist-cat')?.value.trim() || artist.category || '';
-          webpTile = await burnTitleOnWebp(webpTile, tName, tCat);
+          webpTile = await burnTitleOnWebp(webpTile, tName, tCat, !!document.getElementById('adm-ai-burn-text')?.checked);
         }
 if (!webpTile) throw new Error('Помилка конвертації у WebP');
 artist.tileImage = artist.id + 'title.webp';
@@ -843,42 +844,45 @@ aiGenBtn.disabled = false;
   if (tileThumbEl) { tileThumbEl.style.cursor = 'pointer'; tileThumbEl.title = 'Натисніть для повного перегляду'; tileThumbEl.onclick = openTileFullPreview; }
 
 
-  async function burnTitleOnWebp(webpDataUrl, title, category) {
+  async function burnTitleOnWebp(webpDataUrl, title, category, addText = true) {
     return await new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
         const w = img.width || 768;
         const h = img.height || 1024;
+        const cropH = Math.round(h * 0.94);
         const c = document.createElement('canvas');
         c.width = w;
         c.height = h;
         const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, cropH, 0, 0, w, h);
 
-        const grad = ctx.createLinearGradient(0, h * 0.56, 0, h);
-        grad.addColorStop(0, 'rgba(4, 6, 12, 0)');
-        grad.addColorStop(0.55, 'rgba(4, 6, 12, 0.74)');
-        grad.addColorStop(1, 'rgba(4, 6, 12, 0.96)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, h * 0.56, w, h * 0.44);
+        if (addText && title) {
+          const grad = ctx.createLinearGradient(0, h * 0.56, 0, h);
+          grad.addColorStop(0, 'rgba(4, 6, 12, 0)');
+          grad.addColorStop(0.55, 'rgba(4, 6, 12, 0.76)');
+          grad.addColorStop(1, 'rgba(4, 6, 12, 0.97)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, h * 0.56, w, h * 0.44);
 
-        const padX = Math.round(w * 0.07);
-        const maxW = w - padX * 2;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
+          const padX = Math.round(w * 0.07);
+          const maxW = w - padX * 2;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
 
-        const titleSize = Math.round(w * 0.068);
-        ctx.font = '700 ' + titleSize + 'px "Segoe UI", system-ui, sans-serif';
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
-        ctx.shadowBlur = 14;
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillText(title, w / 2, h - Math.round(h * 0.055), maxW);
+          const titleSize = Math.round(w * 0.068);
+          ctx.font = '700 ' + titleSize + 'px "Segoe UI", system-ui, sans-serif';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(title, w / 2, h - Math.round(h * 0.055), maxW);
 
-        if (category) {
-          const catSize = Math.round(w * 0.028);
-          ctx.font = '600 ' + catSize + 'px "Segoe UI", system-ui, sans-serif';
-          ctx.fillStyle = '#d4af37';
-          ctx.fillText(category.toUpperCase(), w / 2, h - Math.round(h * 0.055) - titleSize - 10, maxW);
+          if (category) {
+            const catSize = Math.round(w * 0.028);
+            ctx.font = '600 ' + catSize + 'px "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = '#d4af37';
+            ctx.fillText(category.toUpperCase(), w / 2, h - Math.round(h * 0.055) - titleSize - 10, maxW);
+          }
         }
 
         resolve(c.toDataURL('image/webp', 0.9));
@@ -888,4 +892,29 @@ aiGenBtn.disabled = false;
     });
   }
 
+  const stampNowBtn = document.getElementById('adm-ai-stamp-now');
+  if (stampNowBtn) {
+    stampNowBtn.onclick = async () => {
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      if (!artist) return;
+      const src = artist.customTileData || ('./' + artist.folder + '/' + artist.tileImage);
+      try {
+        const dataUrl = await urlToDataUrl(src);
+        const tName = document.getElementById('adm-edit-artist-name')?.value.trim() || artist.artist || '';
+        const tCat = document.getElementById('adm-edit-artist-cat')?.value.trim() || artist.category || '';
+        const withTxt = !!document.getElementById('adm-ai-burn-text')?.checked;
+        const stamped = await burnTitleOnWebp(dataUrl, tName, tCat, withTxt);
+        artist.tileImage = artist.id + 'title_' + Date.now().toString().slice(-5) + '.webp';
+        artist.customTileData = stamped;
+        saveData(data);
+        refreshTilePreview(artist);
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = '✓ Вотермарку обрізано, напис накладено! Натисніть «Опублікувати на сайт».';
+      } catch (e) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Помилка обробки плитки: ' + e.message;
+      }
+    };
+  }
 })();
