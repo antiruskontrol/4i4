@@ -78,6 +78,7 @@
             </div>
             <input type="file" id="adm-tile-input" accept="image/*" style="display:none;">
             <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-btn" title="Завантажити з файлу">📁 Файл</button>
+            <button type="button" class="adm-btn adm-btn-sec" id="adm-tile-preview-btn" title="Повний перегляд обкладинки">👁 Превʼю</button>
             <button type="button" class="adm-btn" id="adm-ai-tile-toggle" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#040814;">✨ AI-плитка</button>
           </div>
           <div id="adm-ai-tile-box" style="display:none;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.45);border-radius:10px;padding:12px;margin-bottom:10px;">
@@ -802,5 +803,37 @@ aiGenBtn.disabled = false;
 }
 };
 }
+
+
+  // --- Повний попередній перегляд титульної плитки ---
+  const tilePreviewBtn = document.getElementById('adm-tile-preview-btn');
+  const tileThumbEl = document.getElementById('adm-tile-preview');
+  function openTileFullPreview() {
+    const artist = getData().find(a => a.id === artistSel.value);
+    if (!artist) return;
+    const src = artist.customTileData || ('./' + artist.folder + '/' + artist.tileImage);
+    const glow = document.getElementById('adm-edit-artist-glow')?.value || artist.glowColor || 'rgba(212,175,55,0.55)';
+    const title = document.getElementById('adm-edit-artist-name')?.value || artist.artist || '';
+    const cat = document.getElementById('adm-edit-artist-cat')?.value || artist.category || '';
+
+    let ov = document.getElementById('adm-tile-full-modal');
+    if (ov) ov.remove();
+    ov = document.createElement('div');
+    ov.id = 'adm-tile-full-modal';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,4,10,0.9);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:pointer;';
+    ov.innerHTML =
+      '<div style="position:relative;width:min(360px,85vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 0 45px ' + glow + ';background:#090d16;">' +
+        '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;display:block;">' +
+        '<div style="position:absolute;inset:auto 0 0 0;padding:22px 18px 18px;background:linear-gradient(to top, rgba(4,6,12,0.96) 15%, rgba(4,6,12,0.6) 65%, transparent);">' +
+          '<div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:#d4af37;margin-bottom:4px;">' + cat + '</div>' +
+          '<div style="font-size:1.35rem;font-weight:700;color:#f8fafc;line-height:1.2;">' + title + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="margin-top:14px;color:#94a3b8;font-size:0.85rem;">Натисніть будь-де, щоб закрити превʼю</div>';
+    ov.onclick = () => ov.remove();
+    document.body.appendChild(ov);
+  }
+  if (tilePreviewBtn) tilePreviewBtn.onclick = openTileFullPreview;
+  if (tileThumbEl) { tileThumbEl.style.cursor = 'pointer'; tileThumbEl.title = 'Натисніть для повного перегляду'; tileThumbEl.onclick = openTileFullPreview; }
 
 })();
