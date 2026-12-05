@@ -299,7 +299,12 @@ function renderWorkspace() {
       '<div><label style="font-size:0.78rem;color:#94a3b8;">Назва проєкту</label><input data-p-field="title" value="' + esc(p.title || "") + '" style="' + inpStyle + '"></div>' +
       '<div><label style="font-size:0.78rem;color:#94a3b8;">ID (латиницею для URL)</label><input data-p-field="id" value="' + esc(p.id || "") + '" style="' + inpStyle + '"></div>' +
       '<div><label style="font-size:0.78rem;color:#94a3b8;">Категорія / бейдж</label><input data-p-field="category" value="' + esc(p.category || "") + '" style="' + inpStyle + '"></div>' +
-      '<div><label style="font-size:0.78rem;color:#94a3b8;">Шлях до логотипа / обкладинки</label><input data-p-field="logo" value="' + esc(p.logo || "") + '" style="' + inpStyle + '"></div>' +
+      '<div><label style="font-size:0.78rem;color:#94a3b8;">Логотип / обкладинка (WebP)</label>' +
+'<div style="display:flex;gap:8px;align-items:center;">' +
+'<img id="adm-logo-preview" src="' + esc(memMediaFiles[p.logo] || p.logo || "") + '" onerror="this.style.opacity=''0.2''" style="width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid #38bdf8;background:#060b19;flex-shrink:0;">' +
+'<input data-p-field="logo" value="' + esc(p.logo || "") + '" style="' + inpStyle + '">' +
+'<label style="padding:9px 12px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#6ee7b7;cursor:pointer;font-size:0.8rem;white-space:nowrap;flex-shrink:0;">📁 Файл<input type="file" id="adm-logo-upload" accept="image/*" style="display:none;"></label>' +
+'</div></div>' +
       '</div>' +
       '<div><label style="font-size:0.78rem;color:#94a3b8;">Короткий опис (підзаголовок)</label><input data-p-field="subtitle" value="' + esc(p.subtitle || "") + '" style="' + inpStyle + '"></div>' +
       '<div><label style="font-size:0.78rem;color:#94a3b8;">Колір неонового акценту</label><input type="color" data-p-field="accentColor" value="' + esc(p.accentColor || "#10b981") + '" style="width:100%;height:38px;border-radius:999px;border:1px solid #334155;background:#060b19;cursor:pointer;"></div>' +
@@ -311,7 +316,22 @@ function renderWorkspace() {
       '<button type="button" data-add-block="metrics" style="padding:8px 14px;border-radius:999px;background:#0f172a;border:1px solid #f59e0b;color:#fde68a;cursor:pointer;">+ Метрики</button>' +
       '</div>' + blocksHtml;
 
-    body.querySelectorAll("[data-p-field]").forEach(function (el) { el.oninput = function () { p[el.dataset.pField] = el.value; try { localStorage.setItem("4i4_projects_draft", JSON.stringify(memProjects)); } catch (e) {} }; });
+    body.querySelectorAll("[data-p-field]").forEach(function (el) { el.oninput = function () { p[el.dataset.pField] = el.value; if (el.dataset.pField === "logo") { var pv = document.getElementById("adm-logo-preview"); if (pv) { pv.style.opacity = "1"; pv.src = el.value; } } try { localStorage.setItem("4i4_projects_draft", JSON.stringify(memProjects)); } catch (e) {} }; });
+    var logoInp = document.getElementById("adm-logo-upload");
+    if (logoInp) {
+      logoInp.onchange = function () {
+        var file = logoInp.files && logoInp.files[0];
+        if (!file) return;
+        fileToWebp(file).then(function (webp) {
+          var slug = (p.id || "project").replace(/[^a-z0-9-]/gi, "-").toLowerCase();
+          var rel = "images/projects/" + slug + "-logo.webp";
+          memMediaFiles[rel] = webp;
+          p.logo = rel;
+          try { localStorage.setItem("4i4_projects_draft", JSON.stringify(memProjects)); } catch (e) {}
+          renderWorkspace();
+        });
+      };
+    }
     body.querySelectorAll("[data-b-key]").forEach(function (el) { el.oninput = function () { p.blocks[el.dataset.bIdx][el.dataset.bKey] = el.value; try { localStorage.setItem("4i4_projects_draft", JSON.stringify(memProjects)); } catch (e) {} }; });
     body.querySelectorAll("[data-m-key]").forEach(function (el) { el.oninput = function () { p.blocks[el.dataset.bIdx].items[el.dataset.mIdx][el.dataset.mKey] = el.value; }; });
     body.querySelectorAll("[data-add-metric]").forEach(function (btn) { btn.onclick = function () { p.blocks[btn.dataset.addMetric].items.push({ label: "Показник", value: "100%" }); renderWorkspace(); }; });
