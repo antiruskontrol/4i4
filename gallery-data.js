@@ -135,9 +135,9 @@ const EXHIBITIONS_DATA = [
     "category": "Нова зала",
     "subtitle": "Персональна виставкова зала: Катерина Білокур.",
     "folder": "images/bilokur",
-    "tileImage": "bilokurtitle.webp",
+    "tileImage": "bilokurtitle_09684.webp",
     "pageUrl": "bilokur.html",
-    "glowColor": "rgba(253, 123, 18, 0.55)",
+    "glowColor": "rgba(36, 131, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1795855946610",
@@ -146,7 +146,7 @@ const EXHIBITIONS_DATA = [
         "desc": "",
         "folder": "images/bilokur/pov1",
         "coverImage": "images/bilokur/pov1/1.webp",
-        "artworksCount": 43,
+        "artworksCount": 42,
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
