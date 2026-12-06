@@ -218,12 +218,12 @@ const EXHIBITIONS_DATA = [
   {
     "id": "yablonska-tetyana",
     "artist": "Тетяна Яблонська",
-    "category": "Нова зала",
-    "subtitle": "Персональна виставкова зала: Тетяна Яблонська.",
+    "category": "Ліричний модерн • Пейзажизм",
+    "subtitle": "Ліричний колорит української природи: яскраві пейзажі та ніжні портрети у стилі Тетяни Яблонської",
     "folder": "images/yablonska-tetyana",
-    "tileImage": "yablonska-tetyanatitle_28388.webp",
+    "tileImage": "yablonska-tetyanatitle.webp",
     "pageUrl": "yablonska-tetyana.html",
-    "glowColor": "rgba(255, 31, 195, 0.55)",
+    "glowColor": "rgba(211, 51, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1796382437015",
