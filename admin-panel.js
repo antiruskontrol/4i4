@@ -126,7 +126,7 @@
           <div class="adm-row" style="margin-top:10px;margin-bottom:0;">
             <input type="file" id="adm-folder-input" webkitdirectory directory multiple accept="image/*" style="display:none;">
             <button class="adm-btn adm-btn-sec" id="adm-preview-folder" style="border-color:#22c55e;color:#4ade80;">Попередній перегляд</button>
-            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
+            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><input type="file" id="adm-folder-names-inp" multiple accept="image/*" style="display:none;"><button type="button" class="adm-btn adm-btn-sec" id="adm-folder-names-btn" style="border-color:#d4af37;color:#d4af37;" title="Вибрати файли з папки ПК, щоб взяти їхні реальні назви">📂 Назви з папки</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
             <button class="adm-btn adm-btn-sec" id="adm-select-all">Виділити всі</button>
           </div>
         </div>
@@ -232,7 +232,23 @@
       const src = customList[i] || `./${sec.folder}/${i + 1}.webp`;
       const div = document.createElement('div');
       div.className = 'adm-thumb';
-      div.innerHTML = `<img src="${src}" loading="lazy"><input type="checkbox" data-idx="${i}"><span>#${i + 1}</span>`;
+      const curT = (sec.titles && sec.titles[i]) ? sec.titles[i] : '';
+      div.innerHTML = `<img src="${src}" loading="lazy"><input type="checkbox" data-idx="${i}"><span class="adm-thumb-lbl" data-tidx="${i}" title="Натисніть, щоб змінити назву" style="cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;">${curT ? ('#' + (i + 1) + ' ' + curT) : ('#' + (i + 1))}</span>`;
+      div.querySelector('.adm-thumb-lbl').onclick = (ev) => {
+        ev.stopPropagation();
+        const nextT = prompt('Назва картини #' + (i + 1) + ':', curT);
+        if (nextT !== null) {
+          const d2 = getData();
+          const a2 = d2.find(x => x.id === artistSel.value);
+          const s2 = a2?.sections?.find(s => s.id === expSel.value);
+          if (s2) {
+            s2.titles = s2.titles || [];
+            s2.titles[i] = nextT.trim();
+            saveData(d2);
+            renderThumbs();
+          }
+        }
+      };
       thumbsGrid.appendChild(div);
     }
   }
@@ -298,10 +314,14 @@
     }
     if (!sec) { statusEl.textContent = 'Спочатку оберіть або створіть експозицію!'; return; }
     const allWebp = Array.from(fileList).every(f => f.type === 'image/webp' || f.name.toLowerCase().endsWith('.webp')); statusEl.textContent = allWebp ? 'Зчитування готових WebP...' : 'Конвертація у WebP...';
-    const webps = await filesToWebp(fileList);
+    const sortedFiles = Array.from(fileList).filter(f => f.type.startsWith('image/')).sort((a, b) => a.name.localeCompare(b.name, 'uk', { numeric: true }));
+    const webps = await filesToWebp(sortedFiles);
     if (!sec.customImages) {
       sec.customImages = Array.from({ length: sec.artworksCount || 0 }, (_, i) => `./${sec.folder}/${i + 1}.webp`);
     }
+    sec.titles = Array.isArray(sec.titles) ? sec.titles : [];
+    const extractedTitles = sortedFiles.map(f => cleanFileTitle(f.name, artist.artist));
+    sec.titles.push(...extractedTitles);
     sec.customImages.push(...webps);
     sec.artworksCount = sec.customImages.length;
     if (sec.artworksCount > 0) sec.coverImage = sec.customImages[0];
@@ -984,7 +1004,7 @@ aiGenBtn.disabled = false;
         if (!r.ok || !Array.isArray(out.titles)) throw new Error(out.error || 'Помилка генерації назв');
         sec.titles = out.titles;
         saveData(data);
-        renderArtGrid();
+        renderThumbs();
         statusEl.style.color = '#4ade80';
         statusEl.textContent = '✨ Згенеровано назви для ' + out.titles.length + ' картин! Натисніть «Опублікувати на сайт».';
       } catch (e) {
@@ -993,6 +1013,36 @@ aiGenBtn.disabled = false;
       } finally {
         aiTitlesBtn.disabled = false;
       }
+    };
+  }
+
+
+  function cleanFileTitle(fileName, artistName) {
+    let base = String(fileName || '').replace(/\.[^.]+$/, '');
+    if (artistName) {
+      const escA = artistName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      base = base.replace(new RegExp('\\s*[-–—]\\s*' + escA + '.*$', 'i'), '');
+    }
+    base = base.replace(/\s*[-–—]\s*[А-ЯІЇЄҐ][а-яіїєґ']+\s+[А-ЯІЇЄҐ][а-яіїєґ']+.*$/, '');
+    return base.trim();
+  }
+
+  const folderNamesBtn = document.getElementById('adm-folder-names-btn');
+  const folderNamesInp = document.getElementById('adm-folder-names-inp');
+  if (folderNamesBtn && folderNamesInp) {
+    folderNamesBtn.onclick = () => { folderNamesInp.value = ''; folderNamesInp.click(); };
+    folderNamesInp.onchange = (e) => {
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/')).sort((a, b) => a.name.localeCompare(b.name, 'uk', { numeric: true }));
+      if (!files.length) return;
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      const sec = artist?.sections?.find(s => s.id === expSel.value);
+      if (!artist || !sec) { statusEl.textContent = 'Оберіть експозицію!'; return; }
+      sec.titles = files.map(f => cleanFileTitle(f.name, artist.artist));
+      saveData(data);
+      renderThumbs();
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = '📂 Підтягнуто ' + sec.titles.length + ' реальних назв із файлів! Натисніть «Опублікувати на сайт».';
     };
   }
 
