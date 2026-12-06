@@ -173,7 +173,9 @@
     if (!artist || !imgEl) return;
     const tileFile = artist.tileImage || (artist.id + 'title.webp');
     imgEl.style.opacity = '1';
-    imgEl.src = artist.customTileData || ('./' + artist.folder + '/' + tileFile + '?v=' + Date.now());
+    imgEl.fetchPriority = 'high';
+    imgEl.decoding = 'async';
+    imgEl.src = artist.customTileData || ('./' + artist.folder + '/' + tileFile);
     nameEl.textContent = artist.folder + '/' + tileFile;
     hintEl.textContent = artist.customTileData
       ? 'OK: Нову титульну плитку підготовлено (.webp) — натисніть «Опублікувати»'
@@ -215,7 +217,7 @@
       ? secs.map(s => `<option value="${s.id}">${s.title} (${s.artworksCount || 0})</option>`).join('')
       : '<option value="">— Немає експозицій —</option>';
     if (keepExpId && secs.some(s => s.id === keepExpId)) expSel.value = keepExpId;
-    renderThumbs();
+    setTimeout(() => renderThumbs(), 80);
   }
 
   function renderThumbs() {
@@ -233,7 +235,7 @@
       const div = document.createElement('div');
       div.className = 'adm-thumb';
       const curT = (sec.titles && sec.titles[i]) ? sec.titles[i] : '';
-      div.innerHTML = `<img src="${src}" loading="lazy"><input type="checkbox" data-idx="${i}"><span class="adm-thumb-lbl" data-tidx="${i}" title="Натисніть, щоб змінити назву" style="cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;">${curT ? ('#' + (i + 1) + ' ' + curT) : ('#' + (i + 1))}</span>`;
+      div.innerHTML = `<img src="${src}" loading="lazy" decoding="async" fetchpriority="low"><input type="checkbox" data-idx="${i}"><span class="adm-thumb-lbl" data-tidx="${i}" title="Натисніть, щоб змінити назву" style="cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;">${curT ? ('#' + (i + 1) + ' ' + curT) : ('#' + (i + 1))}</span>`;
       div.querySelector('.adm-thumb-lbl').onclick = (ev) => {
         ev.stopPropagation();
         const nextT = prompt('Назва картини #' + (i + 1) + ':', curT);
