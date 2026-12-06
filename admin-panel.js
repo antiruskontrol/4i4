@@ -126,7 +126,7 @@
           <div class="adm-row" style="margin-top:10px;margin-bottom:0;">
             <input type="file" id="adm-folder-input" webkitdirectory directory multiple accept="image/*" style="display:none;">
             <button class="adm-btn adm-btn-sec" id="adm-preview-folder" style="border-color:#22c55e;color:#4ade80;">Попередній перегляд</button>
-            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
+            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
             <button class="adm-btn adm-btn-sec" id="adm-select-all">Виділити всі</button>
           </div>
         </div>
@@ -582,6 +582,7 @@
           .replace(/\{\{ARTIST_NAME\}\}/g, a.artist)
           .replace(/\{\{ARTIST_CAT\}\}/g, a.category || 'Цифрова галерея')
           .replace(/\{\{ARTIST_SUB\}\}/g, a.subtitle || ('Персональна цифрова галерея: ' + a.artist))
+          .replace(/\{\{ARTIST_BIO\}\}/g, a.bio || a.subtitle || ('Персональна цифрова галерея: ' + a.artist))
           .replace(/\{\{PAGE_URL\}\}/g, a.pageUrl)
           .replace(/\{\{TILE_PATH\}\}/g, a.folder + '/' + (a.tileImage || (a.id + 'title.webp')));
         const b64Page = btoa(unescape(encodeURIComponent(customHtml)));
@@ -708,6 +709,7 @@
         const prEl = document.getElementById('adm-ai-prompt');
         if (catEl && out.category) catEl.value = out.category;
         if (subEl && out.subtitle) subEl.value = out.subtitle;
+        if (out.bio) { const d = getData(); const curA = d.find(x => x.id === artistSel.value); if (curA) { curA.bio = out.bio; saveData(d); } }
         if (out.imagePrompt) {
           lastGeneratedArtPrompt = out.imagePrompt;
           if (prEl) prEl.value = out.imagePrompt;
@@ -948,6 +950,48 @@ aiGenBtn.disabled = false;
         statusEl.textContent = 'Помилка: ' + e.message;
       } finally {
         expAiBtn.disabled = false;
+      }
+    };
+  }
+
+
+  const aiTitlesBtn = document.getElementById('adm-ai-titles-btn');
+  if (aiTitlesBtn) {
+    aiTitlesBtn.onclick = async () => {
+      const adminPin = localStorage.getItem('adminPin') || '';
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      const sec = artist?.sections?.find(s => s.id === expSel.value);
+      if (!artist || !sec || !sec.artworksCount) {
+        statusEl.textContent = 'Оберіть експозицію з картинами!';
+        return;
+      }
+      aiTitlesBtn.disabled = true;
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'AI генерує назви для ' + sec.artworksCount + ' картин...';
+      try {
+        const r = await fetch(BACKEND_URL + '/api/generate-artwork-titles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            adminPin,
+            artistName: artist.artist,
+            sectionTitle: sec.title || 'оригінали',
+            count: sec.artworksCount
+          })
+        });
+        const out = await r.json();
+        if (!r.ok || !Array.isArray(out.titles)) throw new Error(out.error || 'Помилка генерації назв');
+        sec.titles = out.titles;
+        saveData(data);
+        renderArtGrid();
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = '✨ Згенеровано назви для ' + out.titles.length + ' картин! Натисніть «Опублікувати на сайт».';
+      } catch (e) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Помилка назв: ' + e.message;
+      } finally {
+        aiTitlesBtn.disabled = false;
       }
     };
   }
