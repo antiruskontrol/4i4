@@ -221,7 +221,7 @@ const EXHIBITIONS_DATA = [
     "category": "Нова зала",
     "subtitle": "Персональна виставкова зала: Тетяна Яблонська.",
     "folder": "images/yablonska-tetyana",
-    "tileImage": "yablonska-tetyanatitle.webp",
+    "tileImage": "yablonska-tetyanatitle_28388.webp",
     "pageUrl": "yablonska-tetyana.html",
     "glowColor": "rgba(255, 31, 195, 0.55)",
     "sections": [
