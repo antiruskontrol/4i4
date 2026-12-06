@@ -753,7 +753,12 @@
     aiRefFileInp.onchange = async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const [webp] = await filesToWebp([file]);
+      let [webp] = await filesToWebp([file]);
+      if (webp && document.getElementById('adm-ai-burn-text')?.checked !== false) {
+        const tName = document.getElementById('adm-edit-artist-name')?.value.trim() || artist.artist || '';
+        const tCat = document.getElementById('adm-edit-artist-cat')?.value.trim() || artist.category || '';
+        if (typeof burnTitleOnWebp === 'function') webp = await burnTitleOnWebp(webp, tName, tCat, true);
+      }
       if (webp) {
         customAiRefs.push(webp);
         const artist = getData().find(a => a.id === artistSel.value);
@@ -831,10 +836,6 @@ aiGenBtn.disabled = false;
     ov.innerHTML =
       '<div style="position:relative;width:min(360px,85vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 0 45px ' + glow + ';background:#090d16;">' +
         '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;display:block;">' +
-        '<div style="position:absolute;inset:auto 0 0 0;padding:22px 18px 18px;background:linear-gradient(to top, rgba(4,6,12,0.96) 15%, rgba(4,6,12,0.6) 65%, transparent);">' +
-          '<div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:#d4af37;margin-bottom:4px;">' + cat + '</div>' +
-          '<div style="font-size:1.35rem;font-weight:700;color:#f8fafc;line-height:1.2;">' + title + '</div>' +
-        '</div>' +
       '</div>' +
       '<div style="margin-top:14px;color:#94a3b8;font-size:0.85rem;">Натисніть будь-де, щоб закрити превʼю</div>';
     ov.onclick = () => ov.remove();
