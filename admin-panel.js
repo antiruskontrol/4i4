@@ -28,7 +28,7 @@
     .adm-thumb input[type="checkbox"] { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; accent-color: #d4af37; cursor: pointer; }
     .adm-thumb span { position: absolute; bottom: 4px; right: 6px; background: rgba(0,0,0,0.75); color: #d4af37; font-size: 0.72rem; padding: 1px 5px; border-radius: 4px; }
     .adm-tile-box { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,55,0.25); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
-    .adm-tile-img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.5); background: #06070a; flex-shrink: 0; }
+    .adm-tile-preview { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.5); background: #06070a; flex-shrink: 0; }
     .adm-tile-info { flex: 1; min-width: 0; font-size: 0.82rem; color: #cbd5e1; }
     .adm-tile-info strong { display: block; color: #f4f1ea; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .adm-st { font-size: 0.85rem; color: #38bdf8; text-align: center; margin-top: 8px; min-height: 1.2em; }
