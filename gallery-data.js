@@ -221,9 +221,9 @@ const EXHIBITIONS_DATA = [
     "category": "Ліричний реалізм • Український модерн",
     "subtitle": "Поетика світла, кольору та людської щирості: від монументальних полотен до камерних пастелей вікон.",
     "folder": "images/yablonska-tetyana",
-    "tileImage": "yablonska-tetyanatitle_28388.webp",
+    "tileImage": "yablonska-tetyanatitle.webp",
     "pageUrl": "yablonska-tetyana.html",
-    "glowColor": "rgba(255, 31, 195, 0.55)",
+    "glowColor": "rgba(211, 51, 255, 0.55)",
     "sections": [
       {
         "id": "exp-1796382437015",
