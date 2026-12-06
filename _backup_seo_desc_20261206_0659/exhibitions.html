@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <script src="page-transition.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- СЕО-оптимізація мета-тегів хабу виставок -->
+    <title>Українські художники 1900–1990: цифрові виставки та галерея | «4і4»</title>
+  <link rel="canonical" href="https://antiruskontrol.github.io/4i4/exhibitions.html" />
+    <link rel="icon" type="image/png" sizes="144x144" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="favicon.png">
+    <!-- Open Graph мікророзмітка для соцмереж -->
+    <meta property="og:title" content="Галерея цифрових виставок |  АртВеб Студія "Чагарники і Чорнобривці">
+    <meta property="og:description" content="Віртуальний хаб українського диджитал-мистецтва та етно-модерн дизайну від Чагарники і Чорнобривці.">
+    <meta property="og:image" content="https://antiruskontrol.github.io/4i4/poster1.png">
+    <meta property="og:url" content="https://antiruskontrol.github.io/4i4/exhibitions.html">
+
+    <style>
+        html, body { background-color: #000000 !important; scrollbar-gutter: stable; } body { font-family: 'Segoe UI', Arial, sans-serif; background: #000000; color: #f8fafc; margin: 0; padding: 40px; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header-block { text-align: center; margin-bottom: 50px; }
+        h1 { color: #38bdf8; font-size: 2.8rem; margin-bottom: 10px; }
+        .subtitle { color: #94a3b8; font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+        
+        .exhibitions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; margin-top: 20px; }
+        .exhibition-card { background: #1e293b; border-radius: 16px; border: 1px solid #334155; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+        .exhibition-card:hover { transform: translateY(-8px); border-color: #38bdf8; box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15); }
+        
+        .card-image { position: relative; width: 100%; height: 220px; background: #0f172a; overflow: hidden; }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .exhibition-card:hover .card-image img { transform: scale(1.05); }
+        
+        .badge { position: absolute; top: 15px; right: 15px; background: #0284c7; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .card-content { padding: 25px; flex: 1; display: flex; flex-direction: column; }
+        .card-content h2 { font-size: 1.5rem; color: #38bdf8; margin: 0 0 12px 0; }
+        .card-content p { color: #94a3b8; font-size: 1rem; margin: 0 0 20px 0; flex: 1; }
+        
+        .view-btn { display: block; text-align: center; background: #0284c7; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; transition: background 0.2s; }
+        .view-btn:hover { background: #0369a1; }
+        
+        .footer-nav { margin-top: 60px; border-top: 1px solid #334155; padding-top: 25px; text-align: center; }
+        .back-btn { color: #94a3b8; text-decoration: none; font-weight: bold; transition: color 0.2s; }
+        .back-btn:hover { color: #38bdf8; text-decoration: underline; }
+        /* Плавне проявлення сторінки з темряви */
+
+  to { opacity: 1; }
+}
+
+/* Екран затемнення при виході зі сторінки */
+
+/* Базове темне тло сторінки, яке зливається з краями картинки */
+body {
+  position: relative;
+  background-color: #000000; /* Чистий чорний, щоб не було видно меж зображення */
+  min-height: 100vh;
+}
+
+
+  /* 1. ШЛЯХ ДО ФАЙЛУ (заміни на свою назву, якщо потрібно) */
+  background-image: url('groundexhib.webp');
+  
+  /* 2. РОЗМІЩЕННЯ: по центру екрана, без повторів */
+  background-position: center center;
+  background-repeat: no-repeat;
+  
+  /* 3. РОЗМІРИ: 
+     'contain' — вінок повністю вміщується в екран і не обрізається.
+     Якщо захочеш зробити його трохи меншим (наприклад, 75% висоти екрана), 
+     заміни 'contain' на 'auto 75vh' */
+  background-size: contain; 
+  
+  /* 4. ПРОЗОРІСТЬ: 0.25 (25% видимості). 
+     Змінюй від 0.15 (дуже делікатно) до 0.45 (яскраво) */
+  opacity: 0.25; 
+  
+  z-index: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Адаптація розміру фону для мобільних телефонів */
+@media (max-width: 768px) {
+  body::before {
+    background-size: 90% auto; /* На телефоні вінок займатиме 90% ширини екрана */
+  }
+}
+.fixed-bg-wreath {
+  position: fixed;
+  inset: 0;
+  background-image: url('./groundexhib.webp');
+  background-repeat: no-repeat;
+  
+  /* Збільшуємо вінок до 140% від висоти екрана */
+  background-size: auto 140vh; 
+  
+  /* Зсуваємо праворуч за край екрана, щоб показувалася його ліва половина.
+     (Якщо хочеш, щоб виходив із лівого краю — заміни 145% на -45%) */
+  background-position: 145% center; 
+  
+  /* Прозорість: зробив трохи делікатнішою (0.28), щоб білий підзаголовок ідеально читався */
+  opacity: 0.5; 
+  mix-blend-mode: screen;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+    /* Сітка для графічних плиток виставок */
+.exhibitions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 35px;
+  margin-top: 30px;
+}
+.art-tile-link { aspect-ratio: 3/4; background: #05070c;
+  position: relative;
+  display: block;
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.8s ease, border-color 0.8s ease;
+  mix-blend-mode: lighten;
+}
+.art-tile-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 22px;
+  transition: transform 0.85s ease-out;
+}
+.art-tile-link:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 45px var(--glow-color, rgba(255, 180, 70, 0.5));
+}
+.art-tile-link:hover img {
+  transform: scale(1.03);
+}
+</style>
+  <style>
+    .exhibition-card, .tile, .gallery-tile, .artist-card {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.8s ease, border-color 0.8s ease !important;
+    }
+    .exhibition-card:hover, .tile:hover, .gallery-tile:hover, .artist-card:hover {
+      transform: translateY(-6px) !important;
+      border-color: #22c55e !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 28px rgba(34, 197, 94, 0.75), 0 0 55px rgba(34, 197, 94, 0.35) !important;
+    }
+  </style>
+    <style id="ex-neon-nav-styles">
+    .ex-neon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 28px;
+      border: 1.5px solid #38bdf8;
+      border-radius: 999px;
+      background: rgba(11, 18, 36, 0.78);
+      color: #38bdf8;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none !important;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25), inset 0 0 8px rgba(56, 189, 248, 0.12);
+      will-change: transform, box-shadow, background, border-color;
+      transition:
+        transform 1.15s cubic-bezier(0.22, 1.38, 0.36, 1),
+        box-shadow 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        background 1.0s ease,
+        color 1.0s ease,
+        border-color 1.0s ease,
+        text-shadow 1.0s ease;
+    }
+    .ex-neon-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #7dd3fc;
+      background: rgba(14, 30, 58, 0.95);
+      color: #e0f2fe;
+      text-shadow: 0 0 14px rgba(125, 211, 252, 0.9);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.95), 0 0 58px rgba(56, 189, 248, 0.75), 0 0 105px rgba(125, 211, 252, 0.55);
+    }
+    .ex-neon-btn:active {
+      transform: translateY(1px) scale(0.96);
+      border-color: #ffffff;
+      background: #38bdf8;
+      color: #041222;
+      text-shadow: none;
+      box-shadow: 0 0 30px #38bdf8, 0 0 65px rgba(56, 189, 248, 0.95), 0 0 100px rgba(125, 211, 252, 0.8);
+      transition-duration: 0.18s;
+    }
+  </style>
+  <meta name="description" content="Цифрова галерея українського мистецтва студії «Чагарники і Чорнобривці» (4і4). Персональні цифрові галереї та віртуальні виставки: Марія Примаченко, Георгій Нарбут, Іван Марчук, Олександр Богомазов, Михайло Бойчук.">
+  <meta name="keywords" content="цифрова галерея, цифрові галереї, віртуальна галерея, українське мистецтво онлайн, віртуальні виставки, Чагарники і Чорнобривці">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Цифрові галереї та віртуальні виставки — «Чагарники і Чорнобривці»">
+  <meta property="og:description" content="Інтерактивні цифрові галереї видатних українських художників: автентична спадщина та сучасні візуальні переосмислення.">
+  <meta property="og:url" content="https://antiruskontrol.github.io/4i4/exhibitions.html">
+  <meta property="og:image" content="https://antiruskontrol.github.io/4i4/poster1.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ArtGallery",
+    "name": "Цифрова галерея «Чагарники і Чорнобривці» (4і4)",
+    "alternateName": ["Цифрові галереї 4і4", "Віртуальна галерея українського мистецтва"],
+    "url": "https://antiruskontrol.github.io/4i4/exhibitions.html",
+    "image": "https://antiruskontrol.github.io/4i4/poster1.png",
+    "description": "Цифрові галереї та віртуальні виставки українського мистецтва: Марія Примаченко, Георгій Нарбут, Іван Марчук, Олександр Богомазов, Михайло Бойчук.",
+    "inLanguage": "uk",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Київ",
+      "addressCountry": "UA"
+    }
+  }
+  </script>
+</head>
+<body>
+    <div class="fixed-bg-wreath"></div>
+
+  <div class="container">
+                <nav class="top-nav-ex" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px;">
+            <a href="index.html" class="ex-neon-btn brand-orange-btn" data-transition="back">Чагарники і Чорнобривці</a>
+            <a href="#cooperation" class="ex-neon-btn">Співпраця</a>
+        </nav>
+        <header class="header-block">
+            <!-- Головний SEO заголовок H1 -->
+            <h1>Цифрові виставки українських геніїв</h1>
+            <p class="subtitle">Переосмислення національного культурного коду через призму штучного інтелекту, сучасного UI/UX дизайну та веб-технологій від АртВеб студії Чагарники і Чорнобривці </p>
+            <p class="subtitle">Українське XX століття: Код ідентичності та свободи
+Українське мистецтво 1900–1990 років — це історія повернення власного голосу. Століттями імперська та радянська системи намагалися привласнити наших геніїв, стерти їхнє походження або загнати в рамки «шароварщини» й соцреалізму. Проте українські художники не просто встояли — вони змінили хід світового мистецтва.
+Ця експозиція веде крізь чотири епохи: від формування модерного національного стилю та вибухового київського авангарду до магії народного наїву й тихого опору шістдесятників. Кожна робота тут — це доказ того, що українська культура завжди була вільною, сміливою та глибоко вкоріненою у рідну землю.</p>
+        </header>
+
+        <main id="exhibitions-grid" class="exhibitions-grid" style="min-height:460px;"></main><section aria-label="Кураторський маніфест" style="margin-top:64px;padding:32px;background:rgba(15,23,42,0.85);border:1px solid #1e293b;border-radius:20px;color:#cbd5e1;position:relative;z-index:1;"><h2 style="color:#38bdf8;font-size:1.55rem;margin:0 0 14px 0;">Українське XX століття: повернення власного голосу</h2><p style="margin:0 0 14px 0;">Українське мистецтво 1900–1990 років — це історія незламності. Століттями імперська та радянська системи намагалися привласнити наших геніїв, але українські художники змінили хід світового мистецтва.</p><p style="margin:0;">У залах представлені ключові постаті українського модернізму, авангарду та народного наїву.</p></section>
+    </div>
+<script src="./gallery-data.js"></script>
+<script>
+  (function () {
+    const grid = document.getElementById('exhibitions-grid');
+    let data = JSON.parse(localStorage.getItem('studio_exhibitions_data') || 'null') || (typeof EXHIBITIONS_DATA !== 'undefined' ? EXHIBITIONS_DATA : []); data = data.map(d => (d.id === 'narbut' && d.pageUrl === '#') ? {...d, pageUrl: 'narbut.html'} : (d.id === 'marchuk' && d.pageUrl === '#') ? {...d, pageUrl: 'marchuk.html'} : d); if (!grid || !data.length) return;
+
+    grid.innerHTML = data.map(item => `
+      <a href="${item.pageUrl}" 
+         class="art-tile-link" 
+         style="--glow-color: ${item.glowColor};"
+         aria-label="Відкрити виставку: ${item.artist}">
+        <img src="./${item.folder}/${item.tileImage}" alt="${item.artist} — цифрова галерея (${item.category})" decoding="async">
+      </a>
+    `).join('');
+  })();
+</script>
+<script src="admin-panel.js?v=1796532098695"></script>
+  <script src="email.js"></script>
+  <script src="cooperation-hub.js?v=22"></script>
+  <script src="ui-neon-effects.js?v=19"></script>
+</body>
+</html>
+

@@ -28,7 +28,7 @@
     .adm-thumb input[type="checkbox"] { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; accent-color: #d4af37; cursor: pointer; }
     .adm-thumb span { position: absolute; bottom: 4px; right: 6px; background: rgba(0,0,0,0.75); color: #d4af37; font-size: 0.72rem; padding: 1px 5px; border-radius: 4px; }
     .adm-tile-box { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,55,0.25); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
-    .adm-tile-preview { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.5); background: #06070a; flex-shrink: 0; }
+    .adm-tile-img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.5); background: #06070a; flex-shrink: 0; }
     .adm-tile-info { flex: 1; min-width: 0; font-size: 0.82rem; color: #cbd5e1; }
     .adm-tile-info strong { display: block; color: #f4f1ea; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .adm-st { font-size: 0.85rem; color: #38bdf8; text-align: center; margin-top: 8px; min-height: 1.2em; }
@@ -112,7 +112,7 @@
             <input type="text" autocomplete="off" id="adm-new-exp-folder" class="adm-in" placeholder="Папка (напр. pov2)">
             <button class="adm-btn" id="adm-add-exp">+ Додати</button>
           </div>
-          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:8px;"><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-exp-badge" class="adm-in" style="max-width:150px;" placeholder="POV 1"><input type="text" autocomplete="off" id="adm-edit-exp-title" class="adm-in" placeholder="Назва обраної експозиції"></div><div class="adm-row" style="margin-bottom:0;"><input type="text" autocomplete="off" id="adm-edit-exp-desc" class="adm-in" placeholder="Опис експозиції"><button type="button" class="adm-btn adm-btn-sec" id="adm-save-exp-meta">Оновити експозицію</button></div></div>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:8px;"><div class="adm-row"><input type="text" autocomplete="off" id="adm-edit-exp-badge" class="adm-in" style="max-width:150px;" placeholder="POV 1"><input type="text" autocomplete="off" id="adm-edit-exp-title" class="adm-in" placeholder="Назва обраної експозиції"></div><div class="adm-row" style="margin-bottom:0;"><input type="text" autocomplete="off" id="adm-edit-exp-desc" class="adm-in" placeholder="Опис експозиції"><button type="button" class="adm-btn adm-btn-sec" id="adm-exp-ai-desc" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-опис</button><button type="button" class="adm-btn adm-btn-sec" id="adm-save-exp-meta">Оновити експозицію</button></div></div>
         </div>
 
         <!-- Рівень 3: Картини обраної експозиції -->
@@ -355,6 +355,8 @@
     });
     saveData(data);
     refreshUI(id);
+    const wb = document.getElementById('adm-wiki-fill-btn');
+    if (wb) setTimeout(() => wb.click(), 120);
     statusEl.textContent = `Художника «${name}» додано! Скопіюйте hall-template.html?v=2026-11-30 у ${id}.html.`;
   };
 
@@ -918,4 +920,36 @@ aiGenBtn.disabled = false;
       }
     };
   }
+
+  const expAiBtn = document.getElementById('adm-exp-ai-desc');
+  if (expAiBtn) {
+    expAiBtn.onclick = async () => {
+      const adminPin = localStorage.getItem('adminPin') || '';
+      const artist = getData().find(a => a.id === artistSel.value);
+      const secTitle = document.getElementById('adm-edit-exp-title')?.value.trim() || 'Експозиція';
+      if (!artist) return;
+      expAiBtn.disabled = true;
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'AI формує кураторський опис експозиції...';
+      try {
+        const r = await fetch(BACKEND_URL + '/api/artist-wiki-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ adminPin, artistName: artist.artist + ' (' + secTitle + ')' })
+        });
+        const out = await r.json();
+        if (!r.ok) throw new Error(out.error || 'Помилка запиту');
+        const descInp = document.getElementById('adm-edit-exp-desc');
+        if (descInp && out.subtitle) descInp.value = out.subtitle;
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = '✓ Опис експозиції згенеровано! Натисніть «Оновити експозицію».';
+      } catch (e) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Помилка: ' + e.message;
+      } finally {
+        expAiBtn.disabled = false;
+      }
+    };
+  }
+
 })();
