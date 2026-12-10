@@ -333,6 +333,16 @@
   }
 
   gear.onclick = () => {
+    try {
+      const fresh = typeof EXHIBITIONS_DATA !== 'undefined' ? EXHIBITIONS_DATA : [];
+      const cached = JSON.parse(localStorage.getItem('studio_exhibitions_data') || 'null');
+      if (Array.isArray(fresh) && fresh.length && Array.isArray(cached)) {
+        const hasPendingMedia = cached.some(a => a.customTileData || (a.sections || []).some(s => (s.customImages || []).some(u => String(u).startsWith('data:'))));
+        if (!hasPendingMedia && fresh.length >= cached.length) {
+          localStorage.setItem('studio_exhibitions_data', JSON.stringify(fresh));
+        }
+      }
+    } catch (e) {}
     const authed = !!localStorage.getItem('adminPin');
     document.getElementById('adm-auth').style.display = authed ? 'none' : 'block';
     document.getElementById('adm-workspace').style.display = authed ? 'block' : 'none';
