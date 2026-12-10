@@ -332,14 +332,20 @@
     statusEl.textContent = `Додано ${webps.length} картин!`;
   }
 
-  gear.onclick = () => {
+  let explicitHallDelete = false;
+  gear.onclick = async () => {
     try {
-      const fresh = typeof EXHIBITIONS_DATA !== 'undefined' ? EXHIBITIONS_DATA : [];
       const cached = JSON.parse(localStorage.getItem('studio_exhibitions_data') || 'null');
-      if (Array.isArray(fresh) && fresh.length && Array.isArray(cached)) {
-        const hasPendingMedia = cached.some(a => a.customTileData || (a.sections || []).some(s => (s.customImages || []).some(u => String(u).startsWith('data:'))));
-        if (!hasPendingMedia && fresh.length >= cached.length) {
-          localStorage.setItem('studio_exhibitions_data', JSON.stringify(fresh));
+      const hasUnsaved = Array.isArray(cached) && cached.some(a => a.customTileData || (a.sections || []).some(s => (s.customImages || []).some(u => String(u).startsWith('data:'))));
+      if (!hasUnsaved) {
+        const res = await fetch('./gallery-data.js?nocache=' + Date.now());
+        if (res.ok) {
+          const txt = await res.text();
+          const cleaned = txt.replace(/^\s*(export\s+|window\.)?(const|let|var)?\s*EXHIBITIONS_DATA\s*=\s*/, '').replace(/;\s*$/, '');
+          const liveData = JSON.parse(cleaned);
+          if (Array.isArray(liveData) && liveData.length) {
+            localStorage.setItem('studio_exhibitions_data', JSON.stringify(liveData));
+          }
         }
       }
     } catch (e) {}
@@ -392,7 +398,7 @@
     statusEl.textContent = `Художника «${name}» додано! Скопіюйте hall-template.html?v=2026-11-30 у ${id}.html.`;
   };
 
-  const _cp=document.getElementById("adm-edit-artist-color"); if(_cp){_cp.oninput=(e)=>{const h=e.target.value,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),gi=document.getElementById("adm-edit-artist-glow");if(gi)gi.value=`rgba(${r}, ${g}, ${b}, 0.55)`;};} const _sm=document.getElementById("adm-save-artist-meta"); if(_sm){_sm.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const nn=document.getElementById("adm-edit-artist-name").value.trim(),nc=document.getElementById("adm-edit-artist-cat").value.trim(),ns=document.getElementById("adm-edit-artist-sub").value.trim(),ng=document.getElementById("adm-edit-artist-glow").value.trim();if(!nn){statusEl.style.color="#f87171";statusEl.textContent="Введіть імʼя художника!";return;}a.artist=nn;a.category=nc||a.category;a.subtitle=ns||a.subtitle;if(ng)a.glowColor=ng;saveData(d);refreshUI(a.id,expSel.value);statusEl.style.color="#4ade80";statusEl.textContent="Параметри зали збережено!";};} const _se=document.getElementById("adm-save-exp-meta"); if(_se){_se.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!s){statusEl.textContent="Оберіть експозицію!";return;}const b=document.getElementById("adm-edit-exp-badge").value.trim(),t=document.getElementById("adm-edit-exp-title").value.trim(),ds=document.getElementById("adm-edit-exp-desc").value.trim();if(!t){statusEl.style.color="#f87171";statusEl.textContent="Введіть назву експозиції!";return;}s.badge=b;s.title=t;s.desc=ds;saveData(d);refreshUI(a.id,s.id);statusEl.style.color="#4ade80";statusEl.textContent="Експозицію оновлено!";};} document.getElementById("adm-del-artist").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const typed=prompt(`УВАГА! Видалити всю залу ${a.artist} (ID: ${a.id})?\nВведіть точний ID зали (${a.id}):`);if(typed===null)return;if(typed.trim()!==a.id){statusEl.style.color="#f87171";statusEl.textContent="Скасовано: невірний ID.";return;}saveData(d.filter(x=>x.id!==a.id));refreshUI();statusEl.style.color="#fbbf24";statusEl.textContent="Залу видалено!";}; if(false){
+  const _cp=document.getElementById("adm-edit-artist-color"); if(_cp){_cp.oninput=(e)=>{const h=e.target.value,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),gi=document.getElementById("adm-edit-artist-glow");if(gi)gi.value=`rgba(${r}, ${g}, ${b}, 0.55)`;};} const _sm=document.getElementById("adm-save-artist-meta"); if(_sm){_sm.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const nn=document.getElementById("adm-edit-artist-name").value.trim(),nc=document.getElementById("adm-edit-artist-cat").value.trim(),ns=document.getElementById("adm-edit-artist-sub").value.trim(),ng=document.getElementById("adm-edit-artist-glow").value.trim();if(!nn){statusEl.style.color="#f87171";statusEl.textContent="Введіть імʼя художника!";return;}a.artist=nn;a.category=nc||a.category;a.subtitle=ns||a.subtitle;if(ng)a.glowColor=ng;saveData(d);refreshUI(a.id,expSel.value);statusEl.style.color="#4ade80";statusEl.textContent="Параметри зали збережено!";};} const _se=document.getElementById("adm-save-exp-meta"); if(_se){_se.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!s){statusEl.textContent="Оберіть експозицію!";return;}const b=document.getElementById("adm-edit-exp-badge").value.trim(),t=document.getElementById("adm-edit-exp-title").value.trim(),ds=document.getElementById("adm-edit-exp-desc").value.trim();if(!t){statusEl.style.color="#f87171";statusEl.textContent="Введіть назву експозиції!";return;}s.badge=b;s.title=t;s.desc=ds;saveData(d);refreshUI(a.id,s.id);statusEl.style.color="#4ade80";statusEl.textContent="Експозицію оновлено!";};} document.getElementById("adm-del-artist").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const typed=prompt(`УВАГА! Видалити всю залу ${a.artist} (ID: ${a.id})?\nВведіть точний ID зали (${a.id}):`);if(typed===null)return;if(typed.trim()!==a.id){statusEl.style.color="#f87171";statusEl.textContent="Скасовано: невірний ID.";return;}explicitHallDelete = true;saveData(d.filter(x=>x.id!==a.id));refreshUI();statusEl.style.color="#fbbf24";statusEl.textContent="Залу видалено!";}; if(false){
     const id = artistSel.value;
     if (!id || !confirm('Видалити сторінку цього художника зі списку?')) return;
     saveData(getData().filter(a => a.id !== id));
@@ -648,7 +654,7 @@
       const res = await fetch(`${BACKEND_URL}/api/publish`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminPin, files: filesToUpload, commitMessage: 'Публікація через Адмін-студію 4i4' })
+        body: JSON.stringify({ adminPin, allowDelete: explicitHallDelete, files: filesToUpload, commitMessage: 'Публікація через Адмін-студію 4i4' })
       });
       const out = await res.json();
       if (!res.ok) throw new Error(out.error || 'Помилка сервера');
