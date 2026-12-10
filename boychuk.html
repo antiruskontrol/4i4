@@ -168,7 +168,7 @@
     const exId = location.pathname.split('/').pop().replace('.html','') || 'prymachenko';
     const allData = JSON.parse(localStorage.getItem('studio_exhibitions_data') || 'null') || (typeof EXHIBITIONS_DATA !== 'undefined' ? EXHIBITIONS_DATA : []); const exData = allData.find(x => x.id === exId) || null;
     const extraKey = `extra_sections_${exId}`;
-    let curImgs = [], curTitles = [], curTitles = Array.isArray(sec.titles) ? sec.titles : [];
+    let curImgs = [], curTitles = [],
       curIdx = 0;
 
     function closeModals() {
@@ -182,6 +182,7 @@
         return;
       }
       curImgs = (sec.customImages && sec.customImages.length) ? sec.customImages : Array.from({ length: sec.artworksCount }, (_, i) => `./${sec.folder}/${i + 1}.webp`);
+      curTitles = Array.isArray(sec.titles) ? sec.titles : [];
       curIdx = 0;
       updLb(true);
       document.getElementById('lb-modal').classList.add('open');
