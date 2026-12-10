@@ -214,5 +214,27 @@ const EXHIBITIONS_DATA = [
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
+  },
+  {
+    "id": "yablonska-tetyana",
+    "artist": "Тетяна Яблонська",
+    "category": "Ліричний реалізм • Український модерн",
+    "subtitle": "Поетика світла, кольору та людської щирості: від монументальних полотен до камерних пастелей вікон.",
+    "folder": "images/yablonska-tetyana",
+    "tileImage": "yablonska-tetyanatitle.webp",
+    "pageUrl": "yablonska-tetyana.html",
+    "glowColor": "rgba(211, 51, 255, 0.55)",
+    "sections": [
+      {
+        "id": "exp-1796382437015",
+        "badge": "POV №1",
+        "title": "оригінали",
+        "desc": "Ретроспектива творчості Тетяни Яблонської — 87 знакових полотен різних періодів.",
+        "folder": "images/yablonska-tetyana/pov1",
+        "coverImage": "images/yablonska-tetyana/pov1/1.webp",
+        "artworksCount": 87,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      }
+    ]
   }
 ];
