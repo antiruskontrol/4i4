@@ -199,9 +199,9 @@ const EXHIBITIONS_DATA = [
     "category": "Нова зала",
     "subtitle": "Персональна виставкова зала: Алла Горська.",
     "folder": "images/gorska-alla",
-    "tileImage": "gorska-allatitle_60397.webp",
+    "tileImage": "gorska-allatitle.webp",
     "pageUrl": "gorska-alla.html",
-    "glowColor": "rgba(34, 255, 5, 0.55)",
+    "glowColor": "rgba(5, 250, 246, 0.55)",
     "sections": [
       {
         "id": "exp-1796380205102",
