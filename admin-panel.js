@@ -1065,8 +1065,24 @@ aiGenBtn.disabled = false;
   }
 
 
-  document.addEventListener('click', (e) => {
-    if (e.target && e.target.id === 'adm-remake-btn' && window.openRemakeStudio) {
+  document.addEventListener('click', async (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('#adm-remake-btn') : null;
+    if (!btn) return;
+    if (!window.openRemakeStudio) {
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'Завантаження Ремейк-студії...';
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = './remake-studio.js?v=' + Date.now();
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Не вдалося завантажити remake-studio.js'));
+        document.head.appendChild(s);
+      }).catch(err => {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = err.message;
+      });
+    }
+    if (window.openRemakeStudio) {
       window.openRemakeStudio({ getData, saveData, refreshUI, artistSel, expSel, thumbsGrid, statusEl, BACKEND_URL });
     }
   });
