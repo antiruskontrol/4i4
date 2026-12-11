@@ -126,7 +126,7 @@
           <div class="adm-row" style="margin-top:10px;margin-bottom:0;">
             <input type="file" id="adm-folder-input" webkitdirectory directory multiple accept="image/*" style="display:none;">
             <button class="adm-btn adm-btn-sec" id="adm-preview-folder" style="border-color:#22c55e;color:#4ade80;">Попередній перегляд</button>
-            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><input type="file" id="adm-folder-names-inp" multiple accept="image/*" style="display:none;"><button type="button" class="adm-btn adm-btn-sec" id="adm-folder-names-btn" style="border-color:#d4af37;color:#d4af37;" title="Вибрати файли з папки ПК, щоб взяти їхні реальні назви">📂 Назви з папки</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
+            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><input type="file" id="adm-folder-names-inp" multiple accept="image/*" style="display:none;"><button type="button" class="adm-btn adm-btn-sec" id="adm-folder-names-btn" style="border-color:#d4af37;color:#d4af37;" title="Вибрати файли з папки ПК, щоб взяти їхні реальні назви">📂 Назви з папки</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button type="button" class="adm-btn adm-btn-sec" id="adm-remake-btn" style="border-color:#c084fc;color:#c084fc;">🎨 Ремейк</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
             <button class="adm-btn adm-btn-sec" id="adm-select-all">Виділити всі</button>
           </div>
         </div>
@@ -1064,4 +1064,241 @@ aiGenBtn.disabled = false;
     };
   }
 
+
+  // === МОДУЛЬ "РЕМЕЙК-СТУДІЯ" ===
+  const remakeBtn = document.getElementById('adm-remake-btn');
+  if (remakeBtn) {
+    remakeBtn.onclick = () => {
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      const sec = artist?.sections?.find(s => s.id === expSel.value);
+      if (!artist || !sec) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Спочатку оберіть художника та експозицію!';
+        return;
+      }
+
+      const checkedBoxes = Array.from(thumbsGrid.querySelectorAll('input[type="checkbox"]:checked'));
+      if (checkedBoxes.length === 0 || checkedBoxes.length > 3) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Позначте галочками від 1 до 3 картин у сітці вище для ремейку!';
+        return;
+      }
+
+      const customList = sec.customImages || [];
+      const selectedItems = checkedBoxes.map(cb => {
+        const idx = Number(cb.dataset.idx);
+        return {
+          idx,
+          src: customList[idx] || `./${sec.folder}/${idx + 1}.webp`,
+          title: (sec.titles && sec.titles[idx]) ? sec.titles[idx] : `Картина #${idx + 1}`
+        };
+      });
+
+      const oldModal = document.getElementById('adm-remake-modal');
+      if (oldModal) oldModal.remove();
+
+      const rModal = document.createElement('div');
+      rModal.id = 'adm-remake-modal';
+      rModal.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;';
+      rModal.innerHTML = `
+        <div style="background:#0f172a;border:1px solid rgba(192,132,252,0.4);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;padding:20px;color:#f8fafc;box-shadow:0 25px 50px rgba(0,0,0,0.7);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin:0;color:#c084fc;font-size:1.15rem;">🎨 Ремейк-студія — ${artist.artist}</h3>
+            <button type="button" id="rmk-close" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:6px;">Обрані оригінали-референси (${selectedItems.length} шт.):</div>
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            ${selectedItems.map(it => `<div style="width:92px;text-align:center;"><img src="${it.src}" style="width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.15);"><div style="font-size:0.72rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;">${it.title}</div></div>`).join('')}
+          </div>
+          <label style="display:block;font-size:0.85rem;color:#e2e8f0;margin-bottom:6px;">Промпт переосмислення / стилізації:</label>
+          <textarea id="rmk-prompt" rows="3" class="adm-in" style="width:100%;resize:vertical;margin-bottom:8px;" placeholder="Наприклад: Сумістити сюжети обраних картин і стилізувати під традиційну українську вишивку хрестиком на домотканому полотні..."></textarea>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="adm-btn adm-btn-sec rmk-preset" data-p="Сумістити сюжети та персонажів обраних робіт і стилізувати під традиційну українську вишивку хрестиком на фактурному лляному полотні" style="font-size:0.75rem;padding:4px 9px;">🧵 Вишивка</button>
+            <button type="button" class="adm-btn adm-btn-sec rmk-preset" data-p="Об'єднати композицію обраних картин у техніці ажурної української паперової витинанки з глибоким контрастом світла і тіні" style="font-size:0.75rem;padding:4px 9px;">✂️ Витинанка</button>
+            <button type="button" class="adm-btn adm-btn-sec rmk-preset" data-p="Переосмислити сюжети цих картин у стилі косівської мальованої кераміки з поливою охристого, зеленого та коричневого кольорів" style="font-size:0.75rem;padding:4px 9px;">🏺 Косівська кераміка</button>
+            <button type="button" class="adm-btn adm-btn-sec rmk-preset" data-p="Створити магічний нічний варіант поєднаного сюжету цих картин у місячному сяйві з глибокими зоряними відтінками" style="font-size:0.75rem;padding:4px 9px;">🌙 Нічна містерія</button>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+            <div>
+              <label style="font-size:0.82rem;color:#94a3b8;margin-right:6px;">Кількість варіантів:</label>
+              <select id="rmk-count" class="adm-in" style="width:auto;padding:6px 10px;">
+                <option value="1">1 варіант</option>
+                <option value="2" selected>2 варіанти</option>
+                <option value="3">3 варіанти</option>
+              </select>
+            </div>
+            <button type="button" id="rmk-generate" class="adm-btn" style="background:linear-gradient(135deg,#9333ea,#6366f1);border:none;padding:8px 18px;">✨ Згенерувати ремейк</button>
+          </div>
+          <div id="rmk-status" style="font-size:0.85rem;color:#38bdf8;margin-bottom:10px;"></div>
+          <div id="rmk-results" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;"></div>
+          <div id="rmk-save-box" style="display:none;border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-top:14px;">
+            <div style="font-size:0.88rem;font-weight:600;color:#4ade80;margin-bottom:8px;">Куди додати обрані ремейки в залу «${artist.artist}»?</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <label style="font-size:0.85rem;cursor:pointer;"><input type="radio" name="rmk-dest" value="existing" checked> В існуючий зал</label>
+              <label style="font-size:0.85rem;cursor:pointer;"><input type="radio" name="rmk-dest" value="new"> Створити новий зал (POV)</label>
+            </div>
+            <div id="rmk-existing-wrap" style="margin-bottom:10px;">
+              <select id="rmk-target-sec" class="adm-in" style="width:100%;">
+                ${(artist.sections || []).map(s => `<option value="${s.id}" ${s.id === sec.id ? 'selected' : ''}>${s.title} (${s.artworksCount || 0})</option>`).join('')}
+              </select>
+            </div>
+            <div id="rmk-new-wrap" style="display:none;gap:8px;margin-bottom:10px;">
+              <input type="text" id="rmk-new-title" class="adm-in" style="flex:2;" placeholder="Назва нового залу (напр. Вишивані варіації)">
+              <input type="text" id="rmk-new-folder" class="adm-in" style="flex:1;" placeholder="Папка (напр. pov_remake)">
+            </div>
+            <button type="button" id="rmk-apply-btn" class="adm-btn" style="width:100%;background:#16a34a;">+ Додати відмічені ремейки у вибраний зал</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(rModal);
+
+      document.getElementById('rmk-close').onclick = () => rModal.remove();
+      rModal.querySelectorAll('.rmk-preset').forEach(b => {
+        b.onclick = () => { document.getElementById('rmk-prompt').value = b.dataset.p; };
+      });
+      rModal.querySelectorAll('input[name="rmk-dest"]').forEach(r => {
+        r.onchange = () => {
+          const isNew = r.value === 'new' && r.checked;
+          document.getElementById('rmk-existing-wrap').style.display = isNew ? 'none' : 'block';
+          document.getElementById('rmk-new-wrap').style.display = isNew ? 'flex' : 'none';
+        };
+      });
+
+      async function compressRefToBase64(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 768 / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => reject(new Error('Не вдалося завантажити референс: ' + url));
+          img.src = url;
+        });
+      }
+
+      async function dataUrlToWebp(rawDataUrl) {
+        return new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 1800 / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/webp', 0.85));
+          };
+          img.src = rawDataUrl;
+        });
+      }
+
+      const generatedList = [];
+      document.getElementById('rmk-generate').onclick = async () => {
+        const promptText = document.getElementById('rmk-prompt').value.trim();
+        if (!promptText) { alert('Введіть промпт або оберіть пресет!'); return; }
+        const count = Number(document.getElementById('rmk-count').value) || 1;
+        const genBtn = document.getElementById('rmk-generate');
+const rmkStatus = document.getElementById('rmk-status');
+const resGrid = document.getElementById('rmk-results');
+const adminPin = localStorage.getItem('adminPin') || '';
+genBtn.disabled = true;
+rmkStatus.style.color = '#38bdf8';
+rmkStatus.textContent = 'Підготовка референсів...';
+try {
+const refBase64s = [];
+for (const item of selectedItems) {
+refBase64s.push(await compressRefToBase64(item.src));
+}
+for (let i = 1; i <= count; i++) {
+rmkStatus.textContent = Генерація варіанту ${i} з ${count} (через AI)...;
+const resp = await fetch(BACKEND_URL + '/api/generate-tile', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+adminPin,
+mode: 'remake',
+prompt: promptText +  (варіація #${i}),
+refs: refBase64s
+})
+});
+const out = await resp.json();
+if (!resp.ok || !out.dataUrl) throw new Error(out.error || 'Помилка генерації');
+const webpDataUrl = await dataUrlToWebp(out.dataUrl);
+const defaultTitle = ${selectedItems[0].title} (Ремейк #${generatedList.length + 1});
+const idx = generatedList.length;
+generatedList.push({ webpDataUrl, engine: out.engine });
+const card = document.createElement('div');
+card.style.cssText = 'background:rgba(30,41,59,0.8);border:1px solid rgba(192,132,252,0.35);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;';
+card.innerHTML = `
+Рушій: ${out.engine}${out.engine !== 'gemini' ? ' (референси бере лише Gemini)' : ''}
+`;
+resGrid.appendChild(card);
+document.getElementById('rmk-save-box').style.display = 'block';
+}
+rmkStatus.style.color = '#4ade80';
+rmkStatus.textContent = '✨ Генерацію завершено! Перевірте назви, позначте потрібні картини та натисніть «Додати».';
+} catch (err) {
+rmkStatus.style.color = '#f87171';
+rmkStatus.textContent = 'Помилка: ' + err.message;
+} finally {
+genBtn.disabled = false;
+}
+};
+document.getElementById('rmk-apply-btn').onclick = () => {
+const picked = Array.from(rModal.querySelectorAll('.rmk-pick:checked'));
+if (!picked.length) { alert('Позначте хоча б одну згенеровану картину!'); return; }
+const freshData = getData();
+const targetArtist = freshData.find(a => a.id === artist.id);
+if (!targetArtist) return;
+targetArtist.sections = targetArtist.sections || [];
+const destMode = rModal.querySelector('input[name="rmk-dest"]:checked')?.value;
+let targetSec = null;
+if (destMode === 'new') {
+const newTitle = document.getElementById('rmk-new-title').value.trim() || 'AI Ремейки';
+const povNum = targetArtist.sections.filter(s => s.id !== 'originals').length + 1;
+const rawFolder = document.getElementById('rmk-new-folder').value.trim().replace(/^/+|/+$/g, '') || pov${povNum};
+const basePrefix = images/${targetArtist.id}/;
+const folder = rawFolder.startsWith(basePrefix) ? rawFolder : basePrefix + rawFolder.split('/').pop();
+const newId = 'exp-' + Date.now();
+targetSec = {
+id: newId,
+badge: POV №${povNum},
+title: newTitle,
+desc: 'Кураторська експозиція AI-переосмислень.',
+folder,
+coverImage: ${folder}/1.webp,
+artworksCount: 0,
+glowColor: 'rgba(192, 132, 252, 0.55)'
+};
+targetArtist.sections.push(targetSec);
+} else {
+const targetSecId = document.getElementById('rmk-target-sec').value;
+targetSec = targetArtist.sections.find(s => s.id === targetSecId);
+}
+if (!targetSec) return;
+if (!targetSec.customImages) {
+targetSec.customImages = Array.from({ length: targetSec.artworksCount || 0 }, (_, i) => ./${targetSec.folder}/${i + 1}.webp);
+}
+targetSec.titles = Array.isArray(targetSec.titles) ? targetSec.titles : [];
+picked.forEach(chk => {
+const gIdx = Number(chk.dataset.gidx);
+const titleVal = rModal.querySelector(.rmk-title-inp[data-gidx="${gIdx}"])?.value.trim() || Ремейк #${gIdx + 1};
+targetSec.customImages.push(generatedList[gIdx].webpDataUrl);
+targetSec.titles.push(titleVal);
+});
+targetSec.artworksCount = targetSec.customImages.length;
+if (targetSec.artworksCount > 0) targetSec.coverImage = targetSec.customImages[0];
+saveData(freshData);
+refreshUI(targetArtist.id, targetSec.id);
+rModal.remove();
+statusEl.style.color = '#4ade80';
+statusEl.textContent = 🎨 Додано ${picked.length} ремейків у зал «${targetSec.title}»! Натисніть «Опублікувати на сайт (GitHub)».;
+};
+};
+}
 })();
