@@ -103,7 +103,32 @@ const EXHIBITIONS_DATA = [
         "folder": "images/bohomazov/pov2",
         "coverImage": "images/bohomazov/pov2/1.webp",
         "artworksCount": 23,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
+        "glowColor": "rgba(56, 189, 248, 0.55)",
+        "titles": [
+          "A bridge 1908",
+          "Cityscape kiev",
+          "Electrician 1915",
+          "Flowers",
+          "Forest boyarka 1915",
+          "Girl with a hoop 1913",
+          "Landscape with palm tree and blooming flowerbed",
+          "Landscape with red houses 1911",
+          "Landscape with the house with red roof 1911",
+          "Lumberjack",
+          "Memories of the caucasus 1916",
+          "Portrait 1915",
+          "Portrait of a man 1928",
+          "Portrait of the daughter 1928",
+          "Sawyers",
+          "Self portrait 1907",
+          "Self portrait 1911",
+          "Self portrait",
+          "Sennoy market kiev 1914",
+          "Stipa carriers 1929",
+          "Toys 1914",
+          "Tram 1914(1)",
+          "Tuning saws 1927"
+        ]
       }
     ]
   },
@@ -196,14 +221,6 @@ const EXHIBITIONS_DATA = [
           "Супрематична композиція, 1915 - 1916",
           "Торс у жовтій сорочці, 1928 - 1932",
           "reaper-1912",
-          "the-knifegrinder-1912.jpg!Large",
-          "Автопортрет, 1910",
-          "Казимир Малевич",
-          "Ранок у селі після сніжної бурі, 1913",
-          "Спортсмени, 1931",
-          "Супрематична композиція, 1915 - 1916",
-          "Торс у жовтій сорочці, 1928 - 1932",
-          "reaper-1912",
           "the-knifegrinder-1912.jpg!Large"
         ]
       },
@@ -237,7 +254,6 @@ const EXHIBITIONS_DATA = [
           "Три жінки на дорозі, 1900",
           "Три портрети, 1933",
           "Три портрети, 1933",
-          "Яблуневий цвіт",
           "Яблуневий цвіт"
         ]
       },
