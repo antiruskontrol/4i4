@@ -130,19 +130,19 @@ const EXHIBITIONS_DATA = [
           "1910s 1",
           "Карикатура на професора М. Бойчука",
           "A girl 1915",
-          "Art lviv online myhailo boichuk andrei sheptyckyi",
-          "Art lviv online myhailo boichuk avtoportret",
-          "Art lviv online myhailo boichuk chotyry zhinky i kit",
-          "Art lviv online myhailo boichuk shkola",
-          "Art lviv online myhailo boichuk zhinochyi portret akvarel",
+          "andrei sheptyckyi",
+          "avtoportret",
+          "chotyry zhinky i kit",
+          "shkola",
+          "zhinochyi portret akvarel",
           "Frescoes of kharkiv chervonozavodsky theatre 1935",
           "Frescoes of kharkiv chervonozavodsky theatre the holiday of harvest 1935",
           "Harvest 1910",
-          "Milkmaid 1915(1)",
+          "Milkmaid 1915",
           "Portrait of andriy sheptytsky 1910",
           "Portrait of sedliar 1927",
           "Portrait of taras shevchenko 1915",
-          "Prophet elijah 1913(1)"
+          "Prophet elijah 1913"
         ]
       }
     ]
