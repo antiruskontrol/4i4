@@ -196,7 +196,11 @@ const EXHIBITIONS_DATA = [
         "folder": "images/malevich/pov2",
         "coverImage": "images/malevich/pov2/1.webp",
         "artworksCount": 2,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
+        "glowColor": "rgba(56, 189, 248, 0.55)",
+        "titles": [
+          "reaper-1912",
+          "the-knifegrinder-1912.jpg!Large"
+        ]
       },
       {
         "id": "exp-1795949244013",
