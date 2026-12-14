@@ -666,7 +666,7 @@
           s.coverImage = `${s.folder}/1.webp`;
         }
       }
-    });
+    }
 
     const jsText = 'const EXHIBITIONS_DATA = ' + JSON.stringify(clean, null, 2) + ';\n';
     const b64Js = btoa(unescape(encodeURIComponent(jsText)));
