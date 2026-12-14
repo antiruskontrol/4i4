@@ -7,7 +7,7 @@ const EXHIBITIONS_DATA = [
     "folder": "images/prymachenko",
     "tileImage": "priymachenkotitle.webp",
     "pageUrl": "prymachenko.html",
-    "glowColor": "rgba(235, 130, 66, 0.55)",
+    "glowColor": "rgba(250, 115, 30, 0.55)",
     "sections": [
       {
         "id": "originals",
@@ -16,7 +16,7 @@ const EXHIBITIONS_DATA = [
         "desc": "Золотий фонд українського народного декоративного живопису (експозиція готується).",
         "folder": "images/prymachenko/originals",
         "coverImage": "images/prymachenko/originals/1.webp",
-        "artworksCount": 150,
+        "artworksCount": 0,
         "glowColor": "rgba(212, 175, 55, 0.55)"
       },
       {
