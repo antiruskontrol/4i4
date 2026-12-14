@@ -126,7 +126,7 @@
           <div class="adm-row" style="margin-top:10px;margin-bottom:0;">
             <input type="file" id="adm-folder-input" webkitdirectory directory multiple accept="image/*" style="display:none;">
             <button class="adm-btn adm-btn-sec" id="adm-preview-folder" style="border-color:#22c55e;color:#4ade80;">Попередній перегляд</button>
-            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><input type="file" id="adm-folder-names-inp" multiple accept="image/*" style="display:none;"><button type="button" class="adm-btn adm-btn-sec" id="adm-folder-names-btn" style="border-color:#d4af37;color:#d4af37;" title="Вибрати файли з папки ПК, щоб взяти їхні реальні назви">📂 Назви з папки</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button type="button" class="adm-btn adm-btn-sec" id="adm-remake-btn" style="border-color:#c084fc;color:#c084fc;">🎨 Ремейк</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
+            <button class="adm-btn" id="adm-add-pics">+ Додати картини</button><input type="file" id="adm-folder-names-inp" multiple accept="image/*" style="display:none;"><button type="button" class="adm-btn adm-btn-sec" id="adm-folder-names-btn" style="border-color:#d4af37;color:#d4af37;" title="Вибрати файли з папки ПК, щоб взяти їхні реальні назви">📂 Назви з папки</button><button type="button" class="adm-btn adm-btn-sec" id="adm-ai-titles-btn" style="border-color:#38bdf8;color:#38bdf8;">✨ AI-назви картин</button><button type="button" class="adm-btn adm-btn-sec" id="adm-clear-titles-btn" style="border-color:#f59e0b;color:#fbbf24;" title="Очистити назви обраних картин (або всіх у експозиції, якщо нічого не вибрано)">🧹 Очистити назви</button><button type="button" class="adm-btn adm-btn-sec" id="adm-remake-btn" style="border-color:#c084fc;color:#c084fc;">🎨 Ремейк</button><button class="adm-btn adm-btn-del" id="adm-del-pics">Видалити обрані</button>
             <button class="adm-btn adm-btn-sec" id="adm-select-all">Виділити всі</button>
           </div>
         </div>
@@ -1108,4 +1108,36 @@ aiGenBtn.disabled = false;
       window.openRemakeStudio({ getData, saveData, refreshUI, artistSel, expSel, thumbsGrid, statusEl, BACKEND_URL });
     }
   });
+  const clearTitlesBtn = document.getElementById('adm-clear-titles-btn');
+  if (clearTitlesBtn) {
+    clearTitlesBtn.onclick = () => {
+      const data = getData();
+      const artist = data.find(a => a.id === artistSel.value);
+      const sec = artist?.sections?.find(s => s.id === expSel.value);
+      if (!artist || !sec) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Спочатку оберіть художника та експозицію!';
+        return;
+      }
+      if (!Array.isArray(sec.titles) || !sec.titles.some(t => t && t.trim())) {
+        statusEl.style.color = '#94a3b8';
+        statusEl.textContent = 'У цій експозиції назви вже порожні.';
+        return;
+      }
+      const checked = Array.from(thumbsGrid.querySelectorAll('input[type="checkbox"]:checked')).map(b => parseInt(b.dataset.idx, 10));
+      if (checked.length > 0) {
+        if (!confirm(`Очистити назви лише для ${checked.length} обраних картин?`)) return;
+        checked.forEach(idx => { if (idx < sec.titles.length) sec.titles[idx] = ''; });
+        statusEl.style.color = '#fbbf24';
+        statusEl.textContent = `🧹 Очищено назви для ${checked.length} обраних картин! Натисніть «Опублікувати на сайт».`;
+      } else {
+        if (!confirm(`Очистити ВСІ назви в експозиції «${sec.title}»?`)) return;
+        sec.titles = [];
+        statusEl.style.color = '#fbbf24';
+        statusEl.textContent = `🧹 Усі назви в експозиції «${sec.title}» очищено! Натисніть «Опублікувати на сайт».`;
+      }
+      saveData(data);
+      renderThumbs();
+    };
+  }
 })();
