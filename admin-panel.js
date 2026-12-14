@@ -199,7 +199,7 @@
       artist.tileImage = artist.id + 'title_' + Date.now().toString().slice(-5) + '.webp';
       artist.customTileData = webpData;
       saveData(data);
-      refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g)_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)"; }
+      refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g){_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)";applyLiveGlowPreview(_g.value);} }
       statusEl.textContent = 'Титульну плитку ' + artist.tileImage + ' підготовлено! Натисніть «Опублікувати на сайт».';
     };
   }
@@ -211,7 +211,7 @@
     else if (data.some(a => a.id === pageId)) artistSel.value = pageId;
 
     const artist = data.find(a => a.id === artistSel.value);
-    refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g)_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)"; }
+    refreshTilePreview(artist); if (artist) { const _n=document.getElementById("adm-edit-artist-name"),_c=document.getElementById("adm-edit-artist-cat"),_s=document.getElementById("adm-edit-artist-sub"),_g=document.getElementById("adm-edit-artist-glow"); if(_n)_n.value=artist.artist||""; if(_c)_c.value=artist.category||""; if(_s)_s.value=artist.subtitle||""; if(_g){_g.value=artist.glowColor||"rgba(212, 175, 55, 0.55)";applyLiveGlowPreview(_g.value);} }
     const secs = artist && artist.sections ? artist.sections : [];
     expSel.innerHTML = secs.length
       ? secs.map(s => `<option value="${s.id}">${s.title} (${s.artworksCount || 0})</option>`).join('')
@@ -398,7 +398,34 @@
     statusEl.textContent = `Художника «${name}» додано! Скопіюйте hall-template.html?v=2026-11-30 у ${id}.html.`;
   };
 
-  const _cp=document.getElementById("adm-edit-artist-color"); if(_cp){_cp.oninput=(e)=>{const h=e.target.value,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),gi=document.getElementById("adm-edit-artist-glow");if(gi)gi.value=`rgba(${r}, ${g}, ${b}, 0.55)`;};} const _sm=document.getElementById("adm-save-artist-meta"); if(_sm){_sm.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const nn=document.getElementById("adm-edit-artist-name").value.trim(),nc=document.getElementById("adm-edit-artist-cat").value.trim(),ns=document.getElementById("adm-edit-artist-sub").value.trim(),ng=document.getElementById("adm-edit-artist-glow").value.trim();if(!nn){statusEl.style.color="#f87171";statusEl.textContent="Введіть імʼя художника!";return;}a.artist=nn;a.category=nc||a.category;a.subtitle=ns||a.subtitle;if(ng)a.glowColor=ng;saveData(d);refreshUI(a.id,expSel.value);statusEl.style.color="#4ade80";statusEl.textContent="Параметри зали збережено!";};} const _se=document.getElementById("adm-save-exp-meta"); if(_se){_se.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!s){statusEl.textContent="Оберіть експозицію!";return;}const b=document.getElementById("adm-edit-exp-badge").value.trim(),t=document.getElementById("adm-edit-exp-title").value.trim(),ds=document.getElementById("adm-edit-exp-desc").value.trim();if(!t){statusEl.style.color="#f87171";statusEl.textContent="Введіть назву експозиції!";return;}s.badge=b;s.title=t;s.desc=ds;saveData(d);refreshUI(a.id,s.id);statusEl.style.color="#4ade80";statusEl.textContent="Експозицію оновлено!";};} document.getElementById("adm-del-artist").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const typed=prompt(`УВАГА! Видалити всю залу ${a.artist} (ID: ${a.id})?\nВведіть точний ID зали (${a.id}):`);if(typed===null)return;if(typed.trim()!==a.id){statusEl.style.color="#f87171";statusEl.textContent="Скасовано: невірний ID.";return;}explicitHallDelete = true;saveData(d.filter(x=>x.id!==a.id));refreshUI();statusEl.style.color="#fbbf24";statusEl.textContent="Залу видалено!";}; if(false){
+  function applyLiveGlowPreview(rgbaStr) {
+    const pv = document.getElementById('adm-tile-preview');
+    if (pv) {
+      pv.style.transition = 'box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease';
+      pv.style.borderColor = rgbaStr;
+      pv.style.boxShadow = '0 0 22px ' + rgbaStr + ', inset 0 0 10px ' + rgbaStr;
+    }
+    const cp = document.getElementById('adm-edit-artist-color');
+    const m = String(rgbaStr || '').match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+    if (cp && m) {
+      const hex = '#' + [m[1], m[2], m[3]].map(n => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0')).join('');
+      cp.value = hex;
+    }
+  }
+  const _cp = document.getElementById("adm-edit-artist-color");
+  if (_cp) {
+    _cp.oninput = (e) => {
+      const h = e.target.value, r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+      const nextGlow = 'rgba(' + r + ', ' + g + ', ' + b + ', 0.55)';
+      const gi = document.getElementById("adm-edit-artist-glow");
+      if (gi) gi.value = nextGlow;
+      applyLiveGlowPreview(nextGlow);
+    };
+  }
+  const _giInp = document.getElementById("adm-edit-artist-glow");
+  if (_giInp) {
+    _giInp.oninput = (e) => applyLiveGlowPreview(e.target.value.trim());
+  } const _sm=document.getElementById("adm-save-artist-meta"); if(_sm){_sm.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const nn=document.getElementById("adm-edit-artist-name").value.trim(),nc=document.getElementById("adm-edit-artist-cat").value.trim(),ns=document.getElementById("adm-edit-artist-sub").value.trim(),ng=document.getElementById("adm-edit-artist-glow").value.trim();if(!nn){statusEl.style.color="#f87171";statusEl.textContent="Введіть імʼя художника!";return;}a.artist=nn;a.category=nc||a.category;a.subtitle=ns||a.subtitle;if(ng)a.glowColor=ng;saveData(d);refreshUI(a.id,expSel.value);statusEl.style.color="#4ade80";statusEl.textContent="Параметри зали збережено!";};} const _se=document.getElementById("adm-save-exp-meta"); if(_se){_se.onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value),s=a&&a.sections?a.sections.find(x=>x.id===expSel.value):null;if(!s){statusEl.textContent="Оберіть експозицію!";return;}const b=document.getElementById("adm-edit-exp-badge").value.trim(),t=document.getElementById("adm-edit-exp-title").value.trim(),ds=document.getElementById("adm-edit-exp-desc").value.trim();if(!t){statusEl.style.color="#f87171";statusEl.textContent="Введіть назву експозиції!";return;}s.badge=b;s.title=t;s.desc=ds;saveData(d);refreshUI(a.id,s.id);statusEl.style.color="#4ade80";statusEl.textContent="Експозицію оновлено!";};} document.getElementById("adm-del-artist").onclick=()=>{const d=getData(),a=d.find(x=>x.id===artistSel.value);if(!a)return;const typed=prompt(`УВАГА! Видалити всю залу ${a.artist} (ID: ${a.id})?\nВведіть точний ID зали (${a.id}):`);if(typed===null)return;if(typed.trim()!==a.id){statusEl.style.color="#f87171";statusEl.textContent="Скасовано: невірний ID.";return;}explicitHallDelete = true;saveData(d.filter(x=>x.id!==a.id));refreshUI();statusEl.style.color="#fbbf24";statusEl.textContent="Залу видалено!";}; if(false){
     const id = artistSel.value;
     if (!id || !confirm('Видалити сторінку цього художника зі списку?')) return;
     saveData(getData().filter(a => a.id !== id));
@@ -898,7 +925,7 @@ aiGenBtn.disabled = false;
     ov.id = 'adm-tile-full-modal';
     ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,4,10,0.9);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:pointer;';
     ov.innerHTML =
-      '<div style="position:relative;width:min(360px,85vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 0 45px ' + glow + ';background:#090d16;">' +
+      '<div id="adm-full-hover-card" style="position:relative;width:min(360px,85vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid ' + glow + ';box-shadow:0 0 28px ' + glow + ';background:#090d16;transition:transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease, border-color 0.35s ease;" onmouseenter="this.style.transform=\'translateY(-8px) scale(1.03)\';this.style.boxShadow=\'0 18px 55px ' + glow + ', 0 0 25px ' + glow + '\'" onmouseleave="this.style.transform=\'none\';this.style.boxShadow=\'0 0 28px ' + glow + '\'">' +
         '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;display:block;">' +
       '</div>' +
       '<div style="margin-top:14px;color:#94a3b8;font-size:0.85rem;">Натисніть будь-де, щоб закрити превʼю</div>';
