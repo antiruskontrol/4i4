@@ -595,9 +595,15 @@
     const artist = data.find(a => a.id === artistSel.value);
     const sec = artist && artist.sections ? artist.sections.find(s => s.id === expSel.value) : null;
     if (!sec) return;
-    if (!sec.customImages) sec.customImages = Array.from({ length: sec.artworksCount }, (_, i) => `./${sec.folder}/${i + 1}.webp`);
+    const origCount = sec.artworksCount || 0;
+    if (!sec.customImages) sec.customImages = Array.from({ length: origCount }, (_, i) => `./${sec.folder}/${i + 1}.webp`);
+    if (Array.isArray(sec.titles)) {
+      while (sec.titles.length < origCount) sec.titles.push('');
+      sec.titles = sec.titles.filter((_, idx) => !checked.includes(idx));
+    }
     sec.customImages = sec.customImages.filter((_, idx) => !checked.includes(idx));
     sec.artworksCount = sec.customImages.length;
+    sec.coverImage = sec.artworksCount > 0 ? sec.customImages[0] : `${sec.folder}/1.webp`;
     saveData(data);
     refreshUI(artist.id, sec.id);
     statusEl.textContent = `Видалено ${checked.length} картин.`;
@@ -632,18 +638,34 @@
         filesToUpload.push({ path: a.folder + '/' + tileFileName, contentBase64: b64Tile });
         delete a.customTileData;
       }
-      (a.sections || []).forEach(s => {
+      for (const s of (a.sections || [])) {
+        if (Array.isArray(s.titles) && s.titles.length > (s.artworksCount || 0)) {
+          s.titles = s.titles.slice(0, s.artworksCount || 0);
+        }
         if (s.customImages) {
-          s.customImages.forEach((src, i) => {
+          for (let i = 0; i < s.customImages.length; i++) {
+            const src = s.customImages[i];
+            const targetPath = `${s.folder}/${i + 1}.webp`;
             if (src.startsWith('data:image/webp')) {
               const b64 = src.split(',').pop();
-              filesToUpload.push({ path: `${s.folder}/${i + 1}.webp`, contentBase64: b64 });
+              filesToUpload.push({ path: targetPath, contentBase64: b64 });
+            } else if (!src.endsWith('/' + (i + 1) + '.webp')) {
+              try {
+                const imgRes = await fetch(src + '?v=' + Date.now());
+                if (imgRes.ok) {
+                  const ab = await imgRes.arrayBuffer();
+                  const bytes = new Uint8Array(ab);
+                  let bin = '';
+                  for (let b = 0; b < bytes.byteLength; b++) bin += String.fromCharCode(bytes[b]);
+                  filesToUpload.push({ path: targetPath, contentBase64: btoa(bin) });
+                }
+              } catch (e) { console.warn('Помилка перенумерації файлу:', src, e); }
             }
-          });
+          }
           delete s.customImages;
           s.coverImage = `${s.folder}/1.webp`;
         }
-      });
+      }
     });
 
     const jsText = 'const EXHIBITIONS_DATA = ' + JSON.stringify(clean, null, 2) + ';\n';
