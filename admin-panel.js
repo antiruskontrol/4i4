@@ -1113,7 +1113,7 @@ aiGenBtn.disabled = false;
     clearTitlesBtn.onclick = () => {
       const data = getData();
       const artist = data.find(a => a.id === artistSel.value);
-      const sec = artist?.sections?.find(s => s.id === expSel.value);
+      const sec = artist && artist.sections ? artist.sections.find(s => s.id === expSel.value) : null;
       if (!artist || !sec) {
         statusEl.style.color = '#f87171';
         statusEl.textContent = 'Спочатку оберіть художника та експозицію!';
@@ -1126,15 +1126,15 @@ aiGenBtn.disabled = false;
       }
       const checked = Array.from(thumbsGrid.querySelectorAll('input[type="checkbox"]:checked')).map(b => parseInt(b.dataset.idx, 10));
       if (checked.length > 0) {
-        if (!confirm(`Очистити назви лише для ${checked.length} обраних картин?`)) return;
+        if (!confirm('Очистити назви лише для ' + checked.length + ' обраних картин?')) return;
         checked.forEach(idx => { if (idx < sec.titles.length) sec.titles[idx] = ''; });
         statusEl.style.color = '#fbbf24';
-        statusEl.textContent = `🧹 Очищено назви для ${checked.length} обраних картин! Натисніть «Опублікувати на сайт».`;
+        statusEl.textContent = '🧹 Очищено назви для ' + checked.length + ' обраних картин! Натисніть «Опублікувати на сайт».';
       } else {
-        if (!confirm(`Очистити ВСІ назви в експозиції «${sec.title}»?`)) return;
+        if (!confirm('Очистити ВСІ назви в експозиції «' + sec.title + '»?')) return;
         sec.titles = [];
         statusEl.style.color = '#fbbf24';
-        statusEl.textContent = `🧹 Усі назви в експозиції «${sec.title}» очищено! Натисніть «Опублікувати на сайт».`;
+        statusEl.textContent = '🧹 Усі назви в експозиції «' + sec.title + '» очищено! Натисніть «Опублікувати на сайт».';
       }
       saveData(data);
       renderThumbs();
