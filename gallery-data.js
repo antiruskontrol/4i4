@@ -184,7 +184,7 @@ const EXHIBITIONS_DATA = [
     "category": "Нова зала",
     "subtitle": "Персональна виставкова зала: Казимир Малевич.",
     "folder": "images/malevich",
-    "tileImage": "malevichtitle.webp",
+    "tileImage": "malevichtitle_06935.webp",
     "pageUrl": "malevich.html",
     "glowColor": "rgba(244, 87, 255, 0.55)",
     "sections": [
