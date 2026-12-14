@@ -127,8 +127,8 @@ const EXHIBITIONS_DATA = [
         "artworksCount": 16,
         "glowColor": "rgba(56, 189, 248, 0.55)",
         "titles": [
-          "637a519a9e43632fe024d3bb",
           "1910s 1",
+          "Карикатура на професора М. Бойчука",
           "A girl 1915",
           "Art lviv online myhailo boichuk andrei sheptyckyi",
           "Art lviv online myhailo boichuk avtoportret",
