@@ -168,15 +168,15 @@ const EXHIBITIONS_DATA = [
           "Portrait of sedliar 1927",
           "Portrait of taras shevchenko 1915",
           "Prophet elijah 1913",
-          "Орач, c.1910 - Mykhailo Boychuk (2)",
-          "Святий Іоанн, 1910 - Mykhailo Boychuk (2)",
-          "Шевченківське свято, 1920 - Mykhailo Boychuk",
-          "Kateryna, c.1910 - Mykhailo Boychuk",
-          "The Last Supper, c.1913 - Mykhailo Boychuk (2)",
-          "Two Under a Tree, c.1915 - Mykhailo Boychuk (2)",
-          "Untitled, c.1913 - Mykhailo Boychuk (2)",
-          "Virgin and Child - Mykhailo Boychuk (2)",
-          "Yaroslavna's Lament, c.1915 - Mykhailo Boychuk (2)"
+          "Орач, 1910",
+          "Святий Іоанн 1910",
+          "Шевченківське свято, 1920",
+          "Kateryna, c.1910",
+          "The Last Supper, 1913",
+          "Two Under a Tree, c.1915",
+          "Untitled, c.1913",
+          "Virgin and Child",
+          "Yaroslavna's Lament, 1915"
         ]
       }
     ]
