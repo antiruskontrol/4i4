@@ -619,7 +619,7 @@
     let tplHtml = '';
     try { const tRes = await fetch('./hall-template.html?v=2026-11-30'); if (tRes.ok) tplHtml = await tRes.text(); } catch {}
 
-    clean.forEach(a => {
+    for (const a of clean) {
       if (tplHtml && a.pageUrl && a.pageUrl !== '#') {
         const customHtml = tplHtml
           .replace(/Магічний світ українського наїву: автентична спадщина та сучасні візуальні переосмислення\./g, a.subtitle || ('Персональна цифрова галерея: ' + a.artist)).replace(/Магічний світ українського наїву: автентична спадщина та сучасні візуальні переосмислення\./g, a.subtitle || ('Персональна цифрова галерея: ' + a.artist))
