@@ -1,4 +1,4 @@
-(function() {
+﻿(function() {
   const BACKEND_URL = 'https://' + 'fouri4' + '-copilot-' + 'backend.' + 'onrender.com';
   const STORAGE_KEY = 'studio_exhibitions_data';
 
@@ -697,18 +697,46 @@
 
     const jsText = 'const EXHIBITIONS_DATA = ' + JSON.stringify(clean, null, 2) + ';\n';
     const b64Js = btoa(unescape(encodeURIComponent(jsText)));
-    filesToUpload.push({ path: 'gallery-data.js', contentBase64: b64Js });
+    const galleryFile = { path: 'gallery-data.js', contentBase64: b64Js };
+
+    const BATCH_SIZE = 10;
+    const totalImages = filesToUpload.length;
+    const batches = [];
+    for (let i = 0; i < totalImages; i += BATCH_SIZE) {
+      batches.push(filesToUpload.slice(i, i + BATCH_SIZE));
+    }
+    if (batches.length === 0) {
+      batches.push([galleryFile]);
+    } else {
+      batches[batches.length - 1].push(galleryFile);
+    }
 
     try {
-      const res = await fetch(`${BACKEND_URL}/api/publish`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminPin, allowDelete: explicitHallDelete, files: filesToUpload, commitMessage: 'Публікація через Адмін-студію 4i4' })
-      });
-      const out = await res.json();
-      if (!res.ok) throw new Error(out.error || 'Помилка сервера');
+      let uploadedImages = 0;
+      for (let bIdx = 0; bIdx < batches.length; bIdx++) {
+        const chunk = batches[bIdx];
+        const isLast = bIdx === batches.length - 1;
+        statusEl.textContent = totalImages > 0
+          ? `Публікація: ${uploadedImages} з ${totalImages} картин (група ${bIdx + 1}/${batches.length})...`
+          : `Оновлення каталогу галереї...`;
+
+        const res = await fetch(`${BACKEND_URL}/api/publish`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            adminPin,
+            allowDelete: isLast ? explicitHallDelete : false,
+            files: chunk,
+            commitMessage: `Публікація 4i4 (група ${bIdx + 1}/${batches.length})`
+          })
+        });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error || `Помилка сервера на групі ${bIdx + 1}`);
+        uploadedImages += chunk.filter(f => f.path !== 'gallery-data.js').length;
+      }
+
       saveData(clean);
-      statusEl.textContent = `Успішно опубліковано (${out.count} файлів)! Сайт оновиться за 30–40 сек.`;
+      statusEl.textContent = `Успішно опубліковано (${totalImages} картин + каталог у ${batches.length} групах)! Сайт оновиться за 30–40 сек.`;
     } catch (err) {
       statusEl.textContent = 'Помилка публікації: ' + err.message;
     }
