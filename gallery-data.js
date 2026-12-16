@@ -212,7 +212,7 @@ const EXHIBITIONS_DATA = [
     "category": "Нова зала",
     "subtitle": "Персональна виставкова зала: Олександр Богомазов.",
     "folder": "images/bohomazov",
-    "tileImage": "bohomazovtitle.webp",
+    "tileImage": "bohomazovtitle_34070.webp",
     "pageUrl": "bohomazov.html",
     "glowColor": "rgba(92, 255, 206, 0.55)",
     "sections": [
@@ -929,10 +929,20 @@ const EXHIBITIONS_DATA = [
     "glowColor": "rgba(251, 255, 15, 0.55)",
     "sections": [
       {
-        "id": "exp-1797419129527",
-        "badge": "",
+        "id": "exp-1797419097026",
+        "badge": "POV",
         "title": "оригінали",
-        "desc": "Відкрийте глибину національної душі у полотнах Шевченка, де історія сплітається з поетичною мрією",
+        "desc": "Кураторська експозиція.",
+        "folder": "images/taras-shevchenko/pov1",
+        "coverImage": "images/taras-shevchenko/pov1/1.webp",
+        "artworksCount": 0,
+        "glowColor": "rgba(56, 189, 248, 0.55)"
+      },
+      {
+        "id": "exp-1797419129527",
+        "badge": "POV №2",
+        "title": "оригінали",
+        "desc": "Кураторська експозиція.",
         "folder": "images/taras-shevchenko/pov2",
         "coverImage": "images/taras-shevchenko/pov2/1.webp",
         "artworksCount": 83,
