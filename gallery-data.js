@@ -336,9 +336,9 @@ const EXHIBITIONS_DATA = [
     "sections": [
       {
         "id": "exp-1797322384328",
-        "badge": "POV",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "Відкрийте простір чистих форм і безмежної геометрії, що розкриває сутність української авангардної мрії.",
         "folder": "images/malevich/pov1",
         "coverImage": "images/malevich/pov1/1.webp",
         "artworksCount": 353,
