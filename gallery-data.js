@@ -929,20 +929,10 @@ const EXHIBITIONS_DATA = [
     "glowColor": "rgba(251, 255, 15, 0.55)",
     "sections": [
       {
-        "id": "exp-1797419097026",
-        "badge": "POV",
-        "title": "оригінали",
-        "desc": "Кураторська експозиція.",
-        "folder": "images/taras-shevchenko/pov1",
-        "coverImage": "images/taras-shevchenko/pov1/1.webp",
-        "artworksCount": 0,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
-      },
-      {
         "id": "exp-1797419129527",
-        "badge": "POV №2",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "Відкрийте глибину національної душі у полотнах Шевченка, де історія сплітається з поетичною мрією",
         "folder": "images/taras-shevchenko/pov2",
         "coverImage": "images/taras-shevchenko/pov2/1.webp",
         "artworksCount": 83,
