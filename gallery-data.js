@@ -924,25 +924,15 @@ const EXHIBITIONS_DATA = [
     "category": "Романтизм • Національна школа",
     "subtitle": "Тарас Шевченко — поет‑художник, чия живописна мова втілює дух української землі та боротьбу за свободу.",
     "folder": "images/taras-shevchenko",
-    "tileImage": "taras-shevchenkotitle_01366.webp",
+    "tileImage": "taras-shevchenkotitle_23643.webp",
     "pageUrl": "taras-shevchenko.html",
     "glowColor": "rgba(251, 255, 15, 0.55)",
     "sections": [
       {
-        "id": "exp-1797419097026",
-        "badge": "POV",
-        "title": "оригінали",
-        "desc": "Кураторська експозиція.",
-        "folder": "images/taras-shevchenko/pov1",
-        "coverImage": "images/taras-shevchenko/pov1/1.webp",
-        "artworksCount": 0,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
-      },
-      {
         "id": "exp-1797419129527",
-        "badge": "POV №2",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "Відлуння кобзарської душі у кольорах свободи, творчість Шевченка – візуальна поезія, що пробуджує національну пам’ять.",
         "folder": "images/taras-shevchenko/pov2",
         "coverImage": "images/taras-shevchenko/pov2/1.webp",
         "artworksCount": 83,
