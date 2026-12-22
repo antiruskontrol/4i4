@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import vm from 'node:vm';
 
 const BASE_URL = 'https://antiruskontrol.github.io/4i4';
@@ -20,34 +21,19 @@ function encodeUrlPath(filePath) {
     .join('/');
 }
 
-// 1. Безпечно завантажуємо EXHIBITIONS_DATA з gallery-data.js
+// Завантаження EXHIBITIONS_DATA з gallery-data.js
 const rawGalleryJs = fs.readFileSync('gallery-data.js', 'utf8');
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-vm.runInContext(`${rawGalleryJs}\nwindow.__DATA__ = typeof EXHIBITIONS_DATA !== 'undefined' ? EXHIBITIONS_DATA : window.EXHIBITIONS_DATA;`, sandbox);
+vm.runInContext(
+  `${rawGalleryJs}\nwindow.__DATA__ = typeof EXHIBITIONS_DATA !== 'undefined' ? EXHIBITIONS_DATA : window.EXHIBITIONS_DATA;`,
+  sandbox
+);
 const exhibitions = sandbox.window.__DATA__ || [];
 
-// 2. Перевіряємо поточний sitemap.xml, щоб бачити, яких галерей там ще немає
-const existingSitemap = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
-const existingUrls = new Set(
-  [...existingSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim())
-);
-
-const addedGalleries = [];
-for (const artist of exhibitions) {
-  const fullUrl = `${BASE_URL}/${artist.pageUrl}`;
-  if (!existingUrls.has(fullUrl)) {
-    addedGalleries.push(`${artist.artist} (${artist.pageUrl})`);
-  }
-}
-
-if (addedGalleries.length > 0) {
-  console.log('Знайдено нові галереї, відсутні в sitemap.xml:', addedGalleries.join(', '));
-} else {
-  console.log('Усі галереї вже присутні. Оновлюємо метадані зображень...');
-}
-
-// 3. Генеруємо повний валідний sitemap.xml
+// ==========================================
+// 1. ГЕНЕРАЦІЯ ОСНОВНОГО sitemap.xml
+// ==========================================
 const lines = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -85,7 +71,7 @@ for (const page of extraPages) {
   }
 }
 
-// Усі галереї художників (існуючі + нові)
+// Усі галереї художників
 for (const artist of exhibitions) {
   if (!artist.pageUrl) continue;
   lines.push('  <url>');
@@ -96,13 +82,14 @@ for (const artist of exhibitions) {
 
   if (artist.tileImage && artist.folder) {
     const tilePath = encodeUrlPath(`${artist.folder}/${artist.tileImage}`);
-    const tileTitle = escapeXml(`${artist.artist} — цифрова галерея (${artist.category || 'Експозиція'})`);
+    const tileTitle = escapeXml(
+      `${artist.artist} — цифрова галерея (${artist.category || 'Експозиція'})`
+    );
     lines.push('    <image:image>');
     lines.push(`      <image:loc>${BASE_URL}/${tilePath}</image:loc>`);
     lines.push(`      <image:title>${tileTitle}</image:title>`);
     lines.push('    </image:image>');
   }
-
   lines.push('  </url>');
 }
 
@@ -111,7 +98,10 @@ if (fs.existsSync('projects-data.js')) {
   const rawProjJs = fs.readFileSync('projects-data.js', 'utf8');
   const projSandbox = { window: {} };
   vm.createContext(projSandbox);
-  vm.runInContext(`${rawProjJs}\nwindow.__PROJ__ = typeof PROJECTS_DATA !== 'undefined' ? PROJECTS_DATA : window.PROJECTS_DATA;`, projSandbox);
+  vm.runInContext(
+    `${rawProjJs}\nwindow.__PROJ__ = typeof PROJECTS_DATA !== 'undefined' ? PROJECTS_DATA : window.PROJECTS_DATA;`,
+    projSandbox
+  );
   const projectsList = projSandbox.window.__PROJ__ || [];
 
   for (const pr of projectsList) {
@@ -135,25 +125,35 @@ if (fs.existsSync('projects-data.js')) {
 
 lines.push('</urlset>');
 fs.writeFileSync('sitemap.xml', lines.join('\n') + '\n', 'utf8');
-console.log(`Готово: sitemap.xml оновлено (${exhibitions.length} галерей).`);
+console.log('sitemap.xml успішно оновлено.');
 
-// Автогенерація sitemap-images.xml
-import path from 'node:path';
+// ==========================================
+// 2. ГЕНЕРАЦІЯ КАРТИ ЗОБРАЖЕНЬ sitemap-images.xml
+// ==========================================
 const imgLines = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://sitemaps.org" xmlns:image="http://google.com">'
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
 ];
 
 for (const artist of exhibitions) {
   if (!artist.pageUrl || !artist.folder || !fs.existsSync(artist.folder)) continue;
+
   const artistImages = [];
-  const subDirs = fs.readdirSync(artist.folder, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+  const subDirs = fs
+    .readdirSync(artist.folder, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name);
 
   for (const sub of subDirs) {
     const subPath = path.join(artist.folder, sub);
-    const files = fs.readdirSync(subPath).filter(f => /\.(webp|jpg|jpeg|png)$/i.test(f)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const files = fs
+      .readdirSync(subPath)
+      .filter((f) => /\.(webp|jpg|jpeg|png)$/i.test(f))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
     for (let i = 0; i < files.length; i++) {
-      const relUrl = encodeUrlPath(`${artist.folder}/${sub}/${files[i]}`);
+      const file = files[i];
+      const relUrl = encodeUrlPath(`${artist.folder}/${sub}/${file}`);
       const title = escapeXml(`${artist.artist} - ${sub} #${i + 1}`);
       artistImages.push({ loc: `${BASE_URL}/${relUrl}`, title });
     }
@@ -175,4 +175,4 @@ for (const artist of exhibitions) {
 
 imgLines.push('</urlset>');
 fs.writeFileSync('sitemap-images.xml', imgLines.join('\n') + '\n', 'utf8');
-console.log('OK: sitemap-images.xml оновлено');
+console.log('sitemap-images.xml успішно оновлено.');
