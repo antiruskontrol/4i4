@@ -880,9 +880,9 @@ const EXHIBITIONS_DATA = [
     "sections": [
       {
         "id": "exp-1797247926247",
-        "badge": "POV №2",
+        "badge": "",
         "title": "оригінали",
-        "desc": "Кураторська експозиція.",
+        "desc": "Відкрийте магічний світ кольорових орнаментів та поетичних образів Параджанова — синтез традиції і авангарду.",
         "folder": "images/paradzhanov-sergiy/pov2",
         "coverImage": "images/paradzhanov-sergiy/pov2/1.webp",
         "artworksCount": 25,
