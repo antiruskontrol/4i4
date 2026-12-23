@@ -123,27 +123,34 @@
   <meta property="og:description" content="{{ARTIST_NAME}} ({{ARTIST_CAT}}) — цифрова галерея українського мистецтва студії «Чагарники і Чорнобривці».">
   <meta property="og:url" content="https://github.io{{PAGE_URL}}">
   <meta property="og:image" content="https://antiruskontrol.github.io/4i4/{{TILE_PATH}}">
+  <!-- SEO-GALLERY-END -->
+  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ExhibitionEvent",
-    "name": "{{ARTIST_NAME}} — цифрова галерея ({{ARTIST_CAT}})",
+    "name": "{{ARTIST_NAME}} — цифрова галерея та віртуальна виставка",
     "description": "{{ARTIST_SUB}}",
-    "url": "https://github.io{{PAGE_URL}}",
+    "url": "https://antiruskontrol.github.io/4i4/{{PAGE_URL}}",
     "image": "https://antiruskontrol.github.io/4i4/{{TILE_PATH}}",
-    "inLanguage": "uk",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
     "location": {
       "@type": "VirtualLocation",
-      "url": "https://github.io{{PAGE_URL}}"
+      "url": "https://antiruskontrol.github.io/4i4/{{PAGE_URL}}"
+    },
+    "about": {
+      "@type": "Person",
+      "name": "{{ARTIST_NAME}}",
+      "jobTitle": "Художник ({{ARTIST_CAT}})"
     },
     "organizer": {
-      "@type": "ArtGallery",
-      "name": "Цифрова галерея «Чагарники і Чорнобривці» (4і4)",
-      "url": "https://github.io/exhibitions.html"
+      "@type": "Organization",
+      "name": "Студія «Чагарники і Чорнобривці» (4і4)",
+      "url": "https://antiruskontrol.github.io/4i4/"
     }
   }
   </script>
-  <!-- SEO-GALLERY-END -->
 </head>
 <body data-exhibition="prymachenko">
   <div class="bg-wreath"></div>
