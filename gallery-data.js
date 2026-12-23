@@ -1230,20 +1230,10 @@ const EXHIBITIONS_DATA = [
     "glowColor": "rgba(231, 120, 29, 0.55)",
     "sections": [
       {
-        "id": "exp-1798005948677",
-        "badge": "POV",
-        "title": "Олександра Екстер",
-        "desc": "Кураторська експозиція.",
-        "folder": "images/oleksandra-ekster/pov1",
-        "coverImage": "images/oleksandra-ekster/pov1/1.webp",
-        "artworksCount": 0,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
-      },
-      {
         "id": "exp-1798006341744",
-        "badge": "POV №2",
+        "badge": "",
         "title": "Олександра Екстер",
-        "desc": "Кураторська експозиція.",
+        "desc": "Відкрийте яскраві геометричні світи Олександри Екстер – майстрині кольору та форми",
         "folder": "images/oleksandra-ekster/pov2",
         "coverImage": "images/oleksandra-ekster/pov2/1.webp",
         "artworksCount": 50,
