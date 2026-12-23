@@ -1232,7 +1232,7 @@ const EXHIBITIONS_DATA = [
       {
         "id": "exp-1798006341744",
         "badge": "",
-        "title": "Олександра Екстер",
+        "title": "оригінали",
         "desc": "Відкрийте яскраві геометричні світи Олександри Екстер – майстрині кольору та форми",
         "folder": "images/oleksandra-ekster/pov2",
         "coverImage": "images/oleksandra-ekster/pov2/1.webp",
