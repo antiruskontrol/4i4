@@ -644,7 +644,7 @@
     const clean = JSON.parse(JSON.stringify(getData()));
     const filesToUpload = [];
     let tplHtml = '';
-    try { const tRes = await fetch('./hall-template.html?v=2026-11-30'); if (tRes.ok) tplHtml = await tRes.text(); } catch {}
+    try { const tRes = await fetch('./hall-template.html?v=' + Date.now(), { cache: 'no-store' }); if (tRes.ok) tplHtml = await tRes.text(); } catch {}
 
     for (const a of clean) {
       if (tplHtml && a.pageUrl && a.pageUrl !== '#') {
