@@ -1124,7 +1124,7 @@ const EXHIBITIONS_DATA = [
     "category": "Сучасний живопис • Фольклорний модернізм",
     "subtitle": "Відкрийте світ яскравих народних символів у модерному візуальному діалозі, де кольори співають про українську душу.",
     "folder": "images/volodimir-orlovskiy",
-    "tileImage": "volodimir-orlovskiytitle.webp",
+    "tileImage": "volodimir-orlovskiytitle_86532.webp",
     "pageUrl": "volodimir-orlovskiy.html",
     "glowColor": "rgba(31, 57, 255, 0.55)",
     "sections": [
