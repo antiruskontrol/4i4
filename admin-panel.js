@@ -1,4 +1,4 @@
-﻿(function() {
+(function() {
   const BACKEND_URL = 'https://' + 'fouri4' + '-copilot-' + 'backend.' + 'onrender.com';
   const STORAGE_KEY = 'studio_exhibitions_data';
 
@@ -662,7 +662,7 @@
       if (a.customTileData && a.customTileData.startsWith('data:image/webp')) {
         const b64Tile = a.customTileData.split(',').pop();
         const tileFileName = a.tileImage || (a.id + 'title.webp');
-        filesToUpload.push({ path: a.folder + '/' + tileFileName, contentBase64: b64Tile });
+        if (b64Tile && b64Tile.length > 50) filesToUpload.push({ path: a.folder + '/' + tileFileName, contentBase64: b64Tile });
         delete a.customTileData;
       }
       for (const s of (a.sections || [])) {
@@ -675,7 +675,7 @@
             const targetPath = `${s.folder}/${i + 1}.webp`;
             if (src.startsWith('data:image/webp')) {
               const b64 = src.split(',').pop();
-              filesToUpload.push({ path: targetPath, contentBase64: b64 });
+              if (b64 && b64.length > 50) filesToUpload.push({ path: targetPath, contentBase64: b64 });
             } else if (!src.endsWith('/' + (i + 1) + '.webp')) {
               try {
                 const imgRes = await fetch(src + '?v=' + Date.now());
