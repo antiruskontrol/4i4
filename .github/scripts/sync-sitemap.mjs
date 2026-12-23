@@ -176,3 +176,21 @@ for (const artist of exhibitions) {
 imgLines.push('</urlset>');
 fs.writeFileSync('sitemap-images.xml', imgLines.join('\n') + '\n', 'utf8');
 console.log('sitemap-images.xml успішно оновлено.');
+
+// 3. Автоматичне оновлення SEO-меню в index.html
+if (fs.existsSync('index.html')) {
+  const indexHtml = fs.readFileSync('index.html', 'utf8');
+  const validArtists = exhibitions.filter((a) => a && a.pageUrl && a.pageUrl !== '#');
+  const navLinks = [
+    '<a href="exhibitions.html">Усі виставки 1900–1990</a>',
+    ...validArtists.map((a) => `<a href="${escapeXml(a.pageUrl)}">${escapeXml(a.artist)}</a>`)
+  ].join('');
+  const updatedIndex = indexHtml.replace(
+    /<nav aria-label="Каталог цифрових виставок">[\s\S]*?<\/nav>/,
+    `<nav aria-label="Каталог цифрових виставок">${navLinks}</nav>`
+  );
+  if (updatedIndex !== indexHtml) {
+    fs.writeFileSync('index.html', updatedIndex, 'utf8');
+    console.log(`OK: SEO-меню index.html оновлено (${validArtists.length} художників).`);
+  }
+}

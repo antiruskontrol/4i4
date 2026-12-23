@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add sitemap.xml sitemap-images.xml
+          git add sitemap.xml sitemap-images.xml index.html
           if ! git diff --staged --quiet; then
             git commit -m "chore(seo): auto-sync sitemap.xml and sitemap-images.xml"
             git pull --rebase origin main
