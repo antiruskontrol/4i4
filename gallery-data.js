@@ -1129,20 +1129,10 @@ const EXHIBITIONS_DATA = [
     "glowColor": "rgba(31, 57, 255, 0.55)",
     "sections": [
       {
-        "id": "exp-1798003546168",
-        "badge": "POV",
-        "title": "Володимир Орловський",
-        "desc": "Кураторська експозиція.",
-        "folder": "images/volodimir-orlovskiy/оригінали",
-        "coverImage": "images/volodimir-orlovskiy/оригінали/1.webp",
-        "artworksCount": 0,
-        "glowColor": "rgba(56, 189, 248, 0.55)"
-      },
-      {
         "id": "exp-1798003592929",
-        "badge": "POV №2",
+        "badge": "оригінали",
         "title": "Володимир Орловський",
-        "desc": "Кураторська експозиція.",
+        "desc": "Українська душа в реалістичних образах: живі портрети села та традицій",
         "folder": "images/volodimir-orlovskiy/оригінали",
         "coverImage": "images/volodimir-orlovskiy/оригінали/1.webp",
         "artworksCount": 66,
