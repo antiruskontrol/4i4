@@ -93,7 +93,7 @@
         textBlock.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-115px) scale(.72)' }], { duration: 2200, easing: 'cubic-bezier(.25,1,.5,1)', fill: 'forwards' });
         console.log('[4i4 Intro] Calligraphy & poster sequence complete');
       })();
-      posterBg.addEventListener('click', () => startTransition('copilot.html'));
+      posterBg.addEventListener('click', () => startTransition('exhibitions.html'));
       document.querySelectorAll('.neon-btn').forEach(btn => btn.addEventListener('click', function(e) {
         e.stopPropagation(); const url = this.getAttribute('href');
         if (!url || url.startsWith('#')) { e.preventDefault(); this.classList.remove('is-flashing'); void this.offsetWidth; this.classList.add('is-flashing'); return; }
