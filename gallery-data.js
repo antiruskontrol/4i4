@@ -212,7 +212,7 @@ const EXHIBITIONS_DATA = [
     "category": "Нова зала",
     "subtitle": "Персональна виставкова зала: Олександр Богомазов.",
     "folder": "images/bohomazov",
-    "tileImage": "bohomazovtitle_34070.webp",
+    "tileImage": "bohomazovtitle.webp",
     "pageUrl": "bohomazov.html",
     "glowColor": "rgba(92, 255, 206, 0.55)",
     "sections": [
