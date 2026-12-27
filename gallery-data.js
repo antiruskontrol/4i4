@@ -319,7 +319,7 @@ const EXHIBITIONS_DATA = [
         "desc": "",
         "folder": "images/bilokur/pov1",
         "coverImage": "images/bilokur/pov1/1.webp",
-        "artworksCount": 42,
+        "artworksCount": 0,
         "glowColor": "rgba(56, 189, 248, 0.55)"
       }
     ]
