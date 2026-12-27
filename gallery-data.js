@@ -968,7 +968,7 @@ const EXHIBITIONS_DATA = [
     "category": "Романтизм • Національна школа",
     "subtitle": "Тарас Шевченко — поет‑художник, чия живописна мова втілює дух української землі та боротьбу за свободу.",
     "folder": "images/taras-shevchenko",
-    "tileImage": "taras-shevchenkotitle_23643.webp",
+    "tileImage": "taras-shevchenkotitle_03176.webp",
     "pageUrl": "taras-shevchenko.html",
     "glowColor": "rgba(251, 255, 15, 0.55)",
     "sections": [
