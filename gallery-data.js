@@ -1534,9 +1534,9 @@ const EXHIBITIONS_DATA = [
     "sections": [
       {
         "id": "exp-1798726138483",
-        "badge": "POV №1",
+        "badge": "",
         "title": "Олександр Архипенко",
-        "desc": "Кураторська експозиція.",
+        "desc": "Відкрийте нову вимірність скульптури: архіпенківські форми, що розбивають простір",
         "folder": "images/oleksandr-arkhipenko/pov1",
         "coverImage": "images/oleksandr-arkhipenko/pov1/1.webp",
         "artworksCount": 46,
